@@ -1,0 +1,283 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, GitPullRequest } from "lucide-react";
+import { asset } from "@/content/site";
+import { tintBg, type Entry } from "@/content/work";
+import { CopyEmail } from "./CopyEmail";
+import { Pipeline } from "./Pipeline";
+import { Stat } from "./Stat";
+import { Details, Picker, Twists } from "./StoryParts";
+
+type Chapter = { id: string; icon: string; title: string; body: React.ReactNode };
+type Next = { href: string; label: string };
+
+const confettiColors = ["#C9B8FF", "#FFC2A6", "#A9EBCB", "#FFE48A", "#F9A8C9", "#A9D2FF"];
+
+const Num = ({ n }: { n: number }) => (
+  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-lav font-mono text-xs font-bold text-acc">{n}</span>
+);
+
+function Gist({ e }: { e: Entry }) {
+  return (
+    <div className={`grid gap-4 sm:grid-cols-2 ${e.metrics.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {e.metrics.map((m) => (
+        <div key={m.label} className="tile bg-card shadow-soft transition duration-300 hover:-rotate-1 hover:shadow-lift">
+          <Stat metric={m} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function How({ e }: { e: Entry }) {
+  return (
+    <>
+      {e.pipelineNote && <p className="mb-5 max-w-2xl text-lg text-mut">{e.pipelineNote}</p>}
+      {e.pipeline && <Pipeline steps={e.pipeline} />}
+      {e.bullets && e.pipeline && <Details items={e.bullets} label="Give me the longer version" />}
+      {e.bullets && !e.pipeline && (
+        <ol className="space-y-2">
+          {e.bullets.map((b, n) => (
+            <li key={b} className="flex gap-3 rounded-2xl bg-card p-5 text-lg leading-relaxed shadow-soft">
+              <Num n={n + 1} />
+              {b}
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+}
+
+function Proof({ e }: { e: Entry }) {
+  return (
+    <div className="space-y-4">
+      {e.results && (
+        <ol className="grid gap-3 md:grid-cols-2">
+          {e.results.map((r) => {
+            const [head, ...rest] = r.split(". ");
+            return (
+              <li key={r} className="rounded-2xl bg-card p-5 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+                <p className="font-semibold">{head}.</p>
+                <p className="mt-1.5 leading-relaxed text-mut">{rest.join(". ")}</p>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {e.image && (
+        <figure className="overflow-hidden rounded-2xl bg-card shadow-soft">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(e.image.src)} alt={e.image.alt} loading="lazy" className="block w-full" />
+          <figcaption className="p-4 text-sm text-mut">{e.image.caption}</figcaption>
+        </figure>
+      )}
+      {e.prs && (
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {e.prs.map((pr) => (
+            <li key={pr.n}>
+              <a
+                href={`https://github.com/TransformerOptimus/SuperAGI/pull/${pr.n}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-soft transition hover:-translate-y-0.5 hover:-rotate-1"
+              >
+                <GitPullRequest className="h-4 w-4 shrink-0 text-acc" aria-hidden />
+                <span className="flex-1 font-medium">{pr.title}</span>
+                <span className="font-mono text-xs text-mut">#{pr.n}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function End({ e, next }: { e: Entry; next: Next }) {
+  return (
+    <div className="grid gap-4 md:grid-cols-[1.3fr_1fr]">
+      <div className="rounded-2xl bg-card p-6 shadow-soft">
+        <h3 className="text-2xl">The toolbox</h3>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {e.stack.map((s, n) => (
+            <span
+              key={s}
+              className="rise rounded-full bg-lav px-3 py-1.5 text-sm font-medium transition hover:-rotate-3 hover:scale-110"
+              style={{ animationDelay: `${n * 50}ms` }}
+            >
+              {s}
+            </span>
+          ))}
+        </div>
+        {e.links && (
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
+            {e.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-acc">
+                {l.label} <ArrowUpRight className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="rounded-2xl bg-ink p-6 text-bg">
+        <p className="font-display text-2xl">You read the whole thing.</p>
+        <p className="mt-1 text-sm opacity-80">That puts you ahead of most people. Want to hear it from me?</p>
+        <div className="mt-4 flex flex-col items-start gap-3">
+          <CopyEmail className="btn !py-2 !text-sm" />
+          <Link href={next.href} className="inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
+            Or keep going: {next.label} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function chapters(e: Entry, next: Next): Chapter[] {
+  const list: Chapter[] = e.metrics.length ? [{ id: "gist", icon: "🍿", title: "The short version", body: <Gist e={e} /> }] : [];
+
+  if (e.why)
+    list.push({
+      id: "why",
+      icon: "🤔",
+      title: "Okay, what's the problem?",
+      body: <p className="max-w-3xl font-display text-2xl leading-snug sm:text-[30px]">{e.why}</p>,
+    });
+  if (e.parts) list.push({ id: "parts", icon: "🧩", title: "What I actually worked on", body: <Picker items={e.parts} /> });
+  if (e.pipeline || e.bullets)
+    list.push({ id: "how", icon: "⚙️", title: e.pipeline ? "So how does it work?" : "What I did there", body: <How e={e} /> });
+  if (e.results || e.image || e.prs)
+    list.push({ id: "proof", icon: "📈", title: e.prs ? "Receipts" : "Did it work though?", body: <Proof e={e} /> });
+  if (e.decisions || e.hard)
+    list.push({
+      id: "twists",
+      icon: "🌀",
+      title: "Plot twists",
+      body: (
+        <>
+          {e.decisions && <Twists items={e.decisions} />}
+          {e.hard && (
+            <>
+              <h3 className="mb-3 mt-8 text-2xl">What bit back</h3>
+              <Twists items={e.hard.map((h) => ({ choice: h.title, why: h.body }))} />
+            </>
+          )}
+        </>
+      ),
+    });
+  list.push({ id: "end", icon: "🎬", title: "The end", body: <End e={e} next={next} /> });
+  return list;
+}
+
+/** A job or project told as a short deck of chapters, one screen at a time. */
+export function Story({ entry, next }: { entry: Entry; next: Next }) {
+  const list = chapters(entry, next);
+  const last = list.length - 1;
+  const [i, setI] = useState(0);
+  const [party, setParty] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+
+  const go = useCallback(
+    (n: number) => {
+      const to = Math.max(0, Math.min(last, n));
+      setI(to);
+      if (to === last) setParty(true);
+      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    },
+    [last],
+  );
+
+  // a link like /work/amazon/#twists opens on that chapter
+  useEffect(() => {
+    const at = list.findIndex((c) => c.id === window.location.hash.slice(1));
+    if (at > 0) setI(at);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // arrow keys turn the page
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest("input, textarea")) return;
+      if (e.key === "ArrowRight") go(i + 1);
+      if (e.key === "ArrowLeft") go(i - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, i]);
+
+  useEffect(() => {
+    if (!party) return;
+    const t = setTimeout(() => setParty(false), 4500);
+    return () => clearTimeout(t);
+  }, [party]);
+
+  return (
+    <div ref={top} className="mt-4 scroll-mt-28">
+      {party &&
+        Array.from({ length: 40 }, (_, n) => (
+          <span
+            key={n}
+            className="confetti motion-reduce:hidden"
+            style={
+              {
+                left: `${(n * 37) % 100}%`,
+                background: confettiColors[n % confettiColors.length],
+                "--dx": `${((n * 53) % 160) - 80}px`,
+                "--rot": `${((n * 97) % 720) - 360}deg`,
+                "--dur": `${2.2 + ((n * 13) % 20) / 10}s`,
+                animationDelay: `${(n % 12) * 0.05}s`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+
+      <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Chapters">
+        {list.map((c, n) => (
+          <button
+            key={c.id}
+            type="button"
+            role="tab"
+            aria-selected={i === n}
+            onClick={() => go(n)}
+            className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-300 ${
+              i === n ? "bg-ink text-bg shadow-lift" : n < i ? "bg-lav text-acc" : "bg-card text-mut shadow-soft hover:-translate-y-0.5"
+            }`}
+          >
+            <span aria-hidden className={i === n ? "wiggle inline-block" : ""}>
+              {c.icon}
+            </span>
+            {c.title}
+          </button>
+        ))}
+      </div>
+      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-lav">
+        <div className="h-full rounded-full bg-acc transition-all duration-500" style={{ width: `${((i + 1) / list.length) * 100}%` }} />
+      </div>
+
+      <section key={list[i].id} role="tabpanel" className={`rise tile mt-4 min-h-[22rem] sm:p-9 ${i % 2 ? "bg-lav/60" : tintBg[entry.tint]}`}>
+        <h2 className="mb-6 text-3xl sm:text-4xl">
+          <span aria-hidden className="mr-2">
+            {list[i].icon}
+          </span>
+          {list[i].title}
+        </h2>
+        {list[i].body}
+      </section>
+
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn disabled:invisible">
+          <ArrowLeft className="h-4 w-4" /> Back
+        </button>
+        {i < last && (
+          <button type="button" onClick={() => go(i + 1)} className="btn btn-primary group">
+            <span className="hidden sm:inline">Next:</span> {list[i + 1].title}
+            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

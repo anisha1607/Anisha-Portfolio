@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 251 247 255;
+  --card: 255 255 255;
+  --ink: 46 42 59;
+  --mut: 106 99 125;
+  --line: 232 225 245;
+  --acc: 103 72 180;
+  --lav: 230 221 255;
+  --peach: 255 226 211;
+  --mint: 214 245 232;
+  --butter: 255 242 196;
+  --sky: 214 234 255;
+  --rose: 255 221 234;
+  --mint-ink: 34 104 77;
+  --code: 247 244 253;
+  --shadow: 124 92 196;
+  --blob-1: #e6ddff;
+  --blob-2: #ffe2d3;
+  --blob-3: #d6f5e8;
+}
+
+:root[data-theme="dark"] {
+  --bg: 21 18 31;
+  --card: 31 27 44;
+  --ink: 238 234 248;
+  --mut: 176 168 198;
+  --line: 54 47 76;
+  --acc: 190 168 250;
+  --lav: 52 43 92;
+  --peach: 78 52 44;
+  --mint: 30 62 51;
+  --butter: 70 61 30;
+  --sky: 32 52 82;
+  --rose: 80 40 58;
+  --mint-ink: 150 230 196;
+  --code: 26 22 38;
+  --shadow: 0 0 0;
+  --blob-1: #3a2c78;
+  --blob-2: #5a3226;
+  --blob-3: #1c4a3a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--lav));
+    color: rgb(var(--ink));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--acc));
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1140px] px-5 sm:px-8;
+  }
+
+  .tile {
+    @apply rounded-tile p-6 sm:p-7;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-card px-5 py-3 text-[15px] font-semibold text-ink shadow-soft transition duration-200 hover:-translate-y-0.5 hover:shadow-lift;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-bg;
+  }
+
+  .kicker {
+    @apply font-sans text-xs font-bold uppercase tracking-[0.08em] text-acc;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-card/70 px-3 py-1 text-[13px] font-medium text-ink;
+  }
+
+  .grad-text {
+    background: linear-gradient(120deg, #9b7bea, #f49ac1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.7;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.photo-blob {
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes floaty {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+@keyframes confetti {
+  to {
+    transform: translate(var(--dx), 105vh) rotate(var(--rot));
+    opacity: 0.9;
+  }
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 12px;
+  height: 16px;
+  border-radius: 4px;
+  z-index: 60;
+  pointer-events: none;
+  animation: confetti var(--dur) cubic-bezier(0.3, 0.6, 0.6, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .floaty {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+code,
+pre,
+.font-mono {
+  font-variant-ligatures: none;
+}
+
+/* Scroll reveal. Only hidden when JS is running (the layout adds .js to <html>). */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.page-in {
+  animation: page-in 0.35s ease-out;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--acc) / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(var(--acc) / 0);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-in,
+  .pulse-ring {
+    animation: none;
+  }
+}
+
+/* Goofy bits */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+.wiggle {
+  animation: wiggle 0.6s ease-in-out 2;
+}
+
+.sticker {
+  transform: rotate(8deg);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sticker:hover,
+.group:hover .sticker {
+  transform: rotate(-8deg) scale(1.15);
+}
+
+@keyframes buddy-bob {
+  50% {
+    transform: translateY(-5px);
+    border-radius: 46% 54% 50% 50% / 60% 58% 42% 40%;
+  }
+}
+
+.buddy {
+  border-radius: 54% 46% 48% 52% / 58% 62% 38% 42%;
+  animation: buddy-bob 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wiggle,
+  .buddy {
+    animation: none;
+  }
+}
+
+/* Popping things */
+@keyframes pop-dot {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.pop-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  animation: pop-dot 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: pop-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes bubble-float {
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+.bubble {
+  animation: bubble-float var(--float, 4s) ease-in-out infinite;
+  transition: transform 0.2s;
+}
+
+@keyframes bubble-pop {
+  40% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.bubble-pop {
+  animation: bubble-pop 0.35s ease-out forwards;
+}
+
+/* springy reveal and squishy buttons */
+.js .reveal {
+  transform: translateY(26px) scale(0.95);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.65s cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+
+.btn:active,
+button:active {
+  transform: scale(0.94);
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret::after {
+  content: "|";
+  margin-left: 1px;
+  animation: caret 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in,
+  .bubble,
+  .bubble-pop {
+    animation: none;
+  }
+  .js .reveal {
+    transform: none;
+  }
+}

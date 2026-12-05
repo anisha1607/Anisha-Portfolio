@@ -1,0 +1,23 @@
+# Anisha Gupta portfolio notes
+
+- Stack: Next.js 14 App Router, TypeScript, Tailwind. Static export for GitHub Pages (`output: "export"` in production only, `NEXT_PUBLIC_BASE_PATH` set by `.github/workflows/deploy.yml`).
+- Verify: `npx tsc --noEmit`, `npm run lint`, `npm run build` (stop `npm run dev` first, both write `.next`).
+- Pages: `/` (hero plus three link tiles only, nothing to scroll for), `/experience/` (job rows), `/projects/` (all projects with a role filter), `/about/`, and `/work/[slug]/` for every job and project.
+- Content lives in `content/*.ts`. `work.ts` holds experience, research and projects, `site.ts` holds profile, education, skills and awards.
+- Cards must be readable in a second. Job rows: where and when, then `did` (what Anisha did), then numbers. Project cards and pages describe the whole project (problem in `why`, how it works in `did` and `bullets`), not only her share, since she can talk through all of it. No clever titles. Do not repeat the same content on several pages.
+- Every number must come from the resume, the Amazon internship report or a project README, and each metric carries a `source` string shown in the tap-for-source popover.
+- The Amazon page follows her internship report. Keep it to what the report says and add no internal names.
+- No Judge Lab and no notebook page. Both were tried and rejected.
+- Theme: soft pastel (lavender, peach, mint, butter, sky, rose) with Gloock headings and Plus Jakarta Sans body. Light is the default, dark only when the visitor picks it. Tokens are in `app/globals.css`.
+- Use `asset()` from `content/site.ts` for files in `public/` so the base path is applied. `next/link` handles it for routes.
+- Only email and LinkedIn/GitHub are public. No phone number. Private repos are never listed.
+- Shell tip on this machine: commands longer than about 8 KB get cut off, so write large files in pieces.
+- Interactivity (no extra dependencies): `Reveal` (scroll-in), `CountUp` inside `Stat`, `Pipeline` (auto-plays once, then click or hover a step), `SkillExplorer` on About (skills on the left, work on the right, pointing at either side lights up what it connects to, matched against each entry's `stack`; it demos itself until someone interacts), `Tilt` on the hero photo and home tiles, `Blobs` that drift with the pointer, and a page fade in `app/template.tsx`. All of it respects `prefers-reduced-motion`, and reveal only hides content when JS is running.
+- Do not add "click me" style hint text. Interactions should show themselves through hover, focus and a short self-running demo.
+- `/ask/` is an in-browser search with no API key and no model: `lib/ask.ts` runs BM25 with synonyms over every passage in `content/`. Answers are quotes with a source link and a "How this was found" trace, and it refuses below a score cutoff. Describe it honestly as retrieval, never as a chatbot or LLM. (A job-description matcher was tried and removed.)
+- The resume opens in a new tab ("View resume"), where the browser's PDF viewer offers the download. Do not use the `download` attribute.
+- Detail pages (`/work/[slug]/`) are a story, not a dump: `components/Story.tsx` builds a deck of chapters from the entry (short version, problem or what I worked on, how it works, did it work, plot twists, the end) shown one at a time with Back/Next, arrow keys and `#chapter` links. Long lists sit behind "Give me the longer version". The header has an "Explain it to a five-year-old / recruiter / engineer" switch (`eli` in `content/work.ts`, engineer is `what`). Every new entry needs `emoji` and `eli`.
+- Tone: friendly and a bit goofy (emoji stickers that wiggle, Blob the mascot in `components/Buddy.tsx`, confetti at the end of a story), but every fact stays accurate. Jokes must not invent facts about Anisha.
+- Jobs show the company logo (`logo` in `content/work.ts`, files in `public/logos/`, rendered by `components/Mark.tsx` on a white tile in both themes). Projects keep their emoji.
+- More moving parts: `Bubbles` around the hero photo (pop one for a number, the first pops by itself), `ClickPop` (dots burst on every click), a typewriter placeholder in `AskBar`, and `ExperienceBoard` (a timeline wired to the job cards, positions come from each job's `start`/`end`).
+- The Jio page uses her internship assignment document for method and model scores only. Do not publish the plant's actual operating ranges or variable values from that document.

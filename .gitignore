@@ -1,0 +1,16 @@
+/_samples
+/node_modules
+/.next/
+/out/
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# source documents, kept local (internal reports and originals already copied into public/)
+/Academic Internship Report*.pdf
+/Internship_Assignment_Document*.pdf
+/Anisha_Photo.png
+/Anisha_Resume.pdf
