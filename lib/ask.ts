@@ -79,11 +79,12 @@ function build(): Doc[] {
     docs.push({
       text: `Education: ${s.degree} at ${s.school}, ${s.place}, ${s.period}. GPA ${s.gpa}. Coursework: ${s.coursework.join(", ")}.`,
       from: "Education",
-      href: "/about/",
+      href: "/education/",
+      boost: 1.4,
     });
   for (const a of achievements)
-    docs.push({ text: `Achievement: ${a.badge}, ${a.title}. ${a.note} ${a.detail?.join(" ") ?? ""}`, from: "Achievements", href: "/about/" });
-  for (const g of skills) docs.push({ text: `Skills, ${g.group}: ${g.items.map((i) => i.name).join(", ")}.`, from: "Skills", href: "/about/", boost: 0.8 });
+    docs.push({ text: `Achievement: ${a.badge}, ${a.title}. ${a.note} ${a.detail?.join(" ") ?? ""}`, from: "Achievements", href: "/skills/#awards", boost: 1.4 });
+  for (const g of skills) docs.push({ text: `Skills, ${g.group}: ${g.items.map((i) => i.name).join(", ")}.`, from: "Skills", href: "/skills/", boost: 0.8 });
   docs.push({ text: `Contact: email ${site.email}. LinkedIn and GitHub links are at the bottom of every page.`, from: "Contact", href: "/about/" });
   docs.push({ text: `${site.openTo}. Based in ${site.location}. Graduating from Columbia in December 2026.`, from: "Availability", href: "/about/" });
   return docs.map(({ extra, ...d }) => ({

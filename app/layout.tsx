@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Code, Gloock, Plus_Jakarta_Sans } from "next/font/google";
 import { Blobs } from "@/components/Blobs";
-import { Buddy } from "@/components/Buddy";
-import { ClickPop } from "@/components/ClickPop";
 import { Footer } from "@/components/Footer";
 import { HireEgg } from "@/components/HireEgg";
 import { Nav } from "@/components/Nav";
@@ -51,8 +49,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <HireEgg />
-        <Buddy />
-        <ClickPop />
       </body>
     </html>
   );

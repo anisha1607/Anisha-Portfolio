@@ -11,16 +11,15 @@ export type Entry = {
   name: string;
   role?: string;
   period: string;
-  /** Jobs only, as YYYY-MM, for the timeline. */
-  start?: string;
-  end?: string;
+  /** For jobs, follows the first metric value in the portrait. For projects, a one-line preview. */
+  focus: string;
   place?: string;
   tint: Tint;
   emoji: string;
   /** Jobs only: a logo file in public/logos, shown instead of the emoji. */
   logo?: string;
-  /** The same thing explained to a five-year-old and to a recruiter. `what` is the engineer version. */
-  eli: { kid: string; recruiter: string };
+  /** The question behind the work, and its impact. `what` gives the overview. */
+  eli: { question: string; recruiter: string; answer?: string };
   image?: { src: string; alt: string; caption: string };
   /** Projects: the problem it solves. */
   why?: string;
@@ -52,21 +51,20 @@ export const entries: Entry[] = [
     name: "Amazon",
     role: "Data Scientist Intern",
     period: "May to Aug 2026",
-    start: "2026-05",
-    end: "2026-08",
+    focus: "sessions scored without waiting for users to rate the AI's answers.",
     place: "Bellevue, WA",
     tint: "lav",
     emoji: "⚖️",
     logo: "/logos/amazon.svg",
     eli: {
-      kid: "A robot answers people's questions about numbers. Sometimes it is wrong but sounds super sure. I built robot teachers that check its homework, every single time.",
+      question: "If a query fails but the AI still gives a confident answer, how can we catch the mistake without waiting for a user to report it?",
       recruiter: "Built the automated quality system for a production analytics agent: 25,000+ sessions evaluated, about 5 hours of manual review saved each week, and a framework other teams can reuse.",
     },
     what: "Made a production analytics agent measurable: every answer is checked automatically, and the agent remembers what users tell it.",
     did: [
-      "Built the evaluation system that checks every answer from a production analytics agent",
-      "Turned it into a reusable framework other LLM agents can adopt through configuration",
-      "Gave the agent memory, so users stop repeating corrections and preferences",
+      "Built a system to check every answer from an AI analytics agent.",
+      "Made the checks reusable across agents through configuration.",
+      "Added memory for user corrections and preferences.",
     ],
     lens: ["ds", "mle", "aie"],
     metrics: [
@@ -145,21 +143,20 @@ export const entries: Entry[] = [
     name: "Shell",
     role: "Associate Data Scientist",
     period: "Aug 2023 to Jul 2025",
-    start: "2023-08",
-    end: "2025-07",
+    focus: "less manual QA after I automated checks on safety reports.",
     place: "Bangalore, India",
     tint: "butter",
     emoji: "🦺",
     logo: "/logos/shell.svg",
     eli: {
-      kid: "A giant company had giant piles of messy safety notes. I taught a computer to spot the mistakes, so people did not have to read them all.",
+      question: "Can we catch inconsistent incident reports before they reach the people making safety decisions?",
       recruiter: "Two years shipping GenAI to production at Shell: 65% less manual QA effort, safety preparedness scores up to 80%+, and a company hackathon win.",
     },
     what: "Two years taking generative AI and ML from research to production for safety and asset data.",
     did: [
-      "Built an LLM pipeline that validates incident data, cutting manual QA effort by 65%",
-      "Deployed a production GenAI app on Databricks with Power BI dashboards for stakeholders",
-      "Built a RAG proof of concept that restructures legacy asset hierarchies",
+      "Automated checks on safety incident reports using LLMs.",
+      "Deployed a safety app on Databricks with Power BI dashboards.",
+      "Prototyped a way to reorganize legacy asset records with RAG.",
     ],
     lens: ["ds", "mle", "aie"],
     metrics: [
@@ -205,21 +202,20 @@ export const entries: Entry[] = [
     name: "Contlo",
     role: "Software Engineer Intern",
     period: "Apr to Jul 2023",
-    start: "2023-04",
-    end: "2023-07",
+    focus: "pull requests merged into SuperAGI. One lets agents run on a schedule.",
     place: "Bangalore, India",
     tint: "sky",
     emoji: "⏰",
     logo: "/logos/contlo.svg",
     eli: {
-      kid: "Some robots do chores on their own. I built their alarm clock, so they wake up and get to work at the right time.",
+      question: "How can an AI agent run a task on schedule without someone having to start it each time?",
       recruiter: "Shipped 9 merged pull requests to SuperAGI, an open-source agent framework with 17k+ GitHub stars, including its agent scheduling feature.",
     },
     what: "Worked on SuperAGI, an open-source framework for autonomous AI agents, and on AI features for Contlo's marketing product.",
     did: [
-      "Built agent scheduling for SuperAGI, an open-source agent framework with 17k+ GitHub stars",
-      "Added a Stable Diffusion tool and agent template editing, across 9 merged pull requests",
-      "Designed AI features for campaign timing, email generation and blog generation",
+      "Built task scheduling for SuperAGI's open-source agents.",
+      "Added Stable Diffusion and editable agent templates.",
+      "Designed tools for campaign timing and email generation.",
     ],
     lens: ["mle", "aie"],
     metrics: [
@@ -258,22 +254,21 @@ export const entries: Entry[] = [
     name: "Jio Platforms",
     role: "Data Science Intern",
     period: "Dec 2022 to Jun 2023",
-    start: "2022-12",
-    end: "2023-06",
+    focus: "test R² for my model predicting catalyst deposits",
     place: "Remote",
     tint: "peach",
     emoji: "⚗️",
     logo: "/logos/jio.svg",
     eli: {
-      kid: "Factories use special helpers called catalysts. A gunk called coke builds up on them and slows everything down. I used math to measure the gunk, so the factory wastes less.",
+      question: "Which operating conditions best predict when deposits build up on a catalyst and reduce its performance?",
       recruiter: "Modeled coke build-up on industrial catalysts (R² 0.88 on test data), identified what drives it, and recommended operating ranges to reduce it and cut costs.",
     },
     what: "Applied regression and prescriptive analytics to measure coke build-up on catalysts and reduce operating costs.",
     why: "In a platforming unit, which turns paraffins and naphthenes into valuable aromatics, coke slowly builds up on the catalyst and has to be burned off. The air needed to burn it shows how much coke there is. Less coke means a healthier catalyst and lower operating costs, so the question was: which operating conditions keep it low?",
     did: [
-      "Built a model that predicts coke build-up on catalysts from operating data (R² 0.88 on test data)",
-      "Compared 9 regression models and found which operating factors matter most",
-      "Searched for the operating ranges that minimize coke, to cut costs",
+      "Predicted coke buildup on industrial catalysts.",
+      "Compared regression models and identified the strongest predictors.",
+      "Recommended operating changes to limit deposits.",
     ],
     lens: ["ds"],
     metrics: [
@@ -334,22 +329,21 @@ export const entries: Entry[] = [
     name: "Schneider Electric",
     role: "Application Developer Intern",
     period: "May to Jul 2022",
-    start: "2022-05",
-    end: "2022-07",
+    focus: "pages in E-Hub, the store our team built",
     place: "Bengaluru, India · Hybrid",
     tint: "rose",
     emoji: "🛍️",
     logo: "/logos/schneider-electric.svg",
     eli: {
-      kid: "A big company wanted to see what a better online shop could look like. So we built a real little shop: you can sign up, look at laptops and phones, fill a cart and buy things.",
+      question: "What would an online store for Schneider look like, from the first product search to reviewing a past order?",
       recruiter: "Built a full working online store (13 pages, an 11-route API, accounts, cart and checkout) with the web development team, as a proof of concept for improving the company website.",
     },
     what: "Built E-Hub, a working MERN-stack online store, with the web development team as a proof of concept for improving the company website.",
     why: "The team wanted to show potential improvements for the company website. The way to make that convincing was a working proof of concept: a store you can actually register on, browse, search and buy from.",
     did: [
-      "Built E-Hub, a working online store on the MERN stack, with the web development team",
-      "Covers the full purchase: sign up, browse and search products, cart, checkout and order history",
-      "A proof of concept showing potential improvements for the company website",
+      "Built E-Hub, a MERN store prototype, with the web team.",
+      "The store supports live product search and saved carts.",
+      "Customers can check out and review past orders.",
     ],
     lens: ["mle"],
     metrics: [
@@ -394,22 +388,21 @@ export const entries: Entry[] = [
     name: "Columbia Irving Medical Center",
     role: "NLP Research",
     period: "Published Oct 2026",
-    start: "2026-10",
-    end: "2026-10",
+    focus: "ER notes screened with two language models to find vitamin exposures.",
     place: "New York, NY",
     tint: "mint",
     emoji: "💊",
-    logo: "/logos/cuimc-research.svg",
+    logo: "/logos/columbia-crown.svg",
     eli: {
-      kid: "Kids sometimes eat too many vitamins and end up at the hospital. We had a computer read 20 years of hospital notes and found it is happening less, and the kids are almost always okay.",
+      question: "How often do vitamin exposures lead to an emergency room visit, and has that changed over time?",
       recruiter: "Co-authored research published in Clinical Toxicology (NACCT 2026): LLMs classified 91,355 ER case narratives that no team could review by hand, for under $5 a run.",
     },
     what: "Published research with a medical toxicologist: we used two LLMs to read 20 years of emergency department notes and measure how often vitamin exposures send people to the ER.",
     why: "Vitamin exposures are a common reason for poisoning-related ER visits, especially children who get into a bottle. A national database (NEISS) records these visits, but the useful detail sits in short free-text notes, and reviewing about 350,000 new notes a year by hand is not practical.",
     did: [
-      "Classified 91,355 ER case notes (2004 to 2023) with a two-LLM pipeline, for under $5 a run",
-      "Found 599 isolated vitamin exposures: visits are declining, and under 5% are hospitalized",
-      "Published in Clinical Toxicology and presented at NACCT 2026",
+      "Used two language models to classify emergency room notes.",
+      "Tracked changes in ER visits linked to vitamin exposure.",
+      "Co-authored a study published in Clinical Toxicology.",
     ],
     lens: ["ds", "aie"],
     metrics: [
@@ -487,13 +480,15 @@ export const entries: Entry[] = [
   },
   {
     slug: "vllm-int8",
+    focus: "Why combining two GPU operations made them slower.",
     kind: "project",
     name: "vLLM INT8 Kernel Study",
     period: "Fall 2026",
     tint: "lav",
     emoji: "🔬",
     eli: {
-      kid: "Two small jobs were glued together to go faster. They went slower! We played detective with a microscope for computer chips and found out why.",
+      question: "Why did combining two GPU operations make them slower, even though they moved less data?",
+      answer: "With the data already in cache, moving fewer bytes mattered less. The combined kernel ran more instructions and spent time waiting for threads to catch up.",
       recruiter: "Diagnosed a real performance problem in vLLM, a widely used LLM serving engine, down to the hardware level, then wrote a kernel up to 5.3x faster.",
     },
     team: "Team of four, Columbia High-Performance ML",
@@ -566,13 +561,15 @@ export const entries: Entry[] = [
   },
   {
     slug: "steel-slag",
+    focus: "Answers about low-carbon cement, traced back to the research.",
     kind: "project",
     name: "Steel Slag Research Assistant",
     period: "Fall 2026",
     tint: "mint",
     emoji: "🏗️",
     eli: {
-      kid: "Making cement makes the air dirty. Leftover junk from making steel might help. A thousand science papers explain how, so we built a helper that reads them all and shows where each answer came from.",
+      question: "Can a researcher trace an answer about steel slag in cement back to the exact passage, table or figure that supports it?",
+      answer: "The assistant indexes all three, attaches citations to its claims and shows the search steps. We also measured how often the evidence made it into the top five results on unseen questions.",
       recruiter: "A sponsored project for a climate company: a research assistant over about 1,000 papers where every answer is cited. Finding the right passage went from 15% to 78% of test questions (62% on unseen ones).",
     },
     team: "Team of five, sponsored by Carbon Negative Solutions",
@@ -646,14 +643,16 @@ export const entries: Entry[] = [
   },
   {
     slug: "scriptsim",
+    focus: "AI personas explore a site and document where they get stuck.",
     kind: "project",
     name: "ScriptSim",
     period: "Spring 2026",
     tint: "peach",
     emoji: "🧓",
     eli: {
-      kid: "We made pretend people: a kid, a grandpa, a worrier and a nerd. They poke at websites, and when they get stuck we tell the people who built the site.",
-      recruiter: "Automates a usability study that normally costs thousands of dollars: four AI personas test a site in under 12 minutes for about 3 cents.",
+      question: "How can a developer see where different users get stuck?",
+      answer: "Each simulated user browses independently. ScriptSim combines their screenshots and actions into a ranked list of issues, including which users were affected and how to reproduce each problem.",
+      recruiter: "Four AI personas test a site in parallel and produce ranked issue reports in under 12 minutes for about 3 cents per scan.",
     },
     team: "Team of three",
     what: "An accessibility testing tool where AI agents browse a website as different kinds of people and report where they get stuck.",
@@ -716,13 +715,15 @@ export const entries: Entry[] = [
   },
   {
     slug: "churn-doctor",
+    focus: "From a customer churn prediction to a retention plan.",
     kind: "project",
     name: "Churn Doctor",
     period: "Fall 2025",
     tint: "rose",
     emoji: "🩺",
     eli: {
-      kid: "Some customers are about to leave a shop. The computer guesses who, says why, and writes a nice note to help them stay.",
+      question: "Once a model flags a customer as likely to leave, can it explain why and suggest what the team should do next?",
+      answer: "SHAP identifies the factors behind the score. A separate model reads the tone of complaint text, and a language model drafts a retention plan.",
       recruiter: "An end-to-end churn system: a prediction (0.85 AUC-ROC), an explanation for every score, and an automatically drafted retention plan.",
     },
     team: "Team project",
@@ -757,13 +758,15 @@ export const entries: Entry[] = [
   },
   {
     slug: "urbanspot-ai",
+    focus: "Choosing a business location with New York City data.",
     kind: "project",
     name: "UrbanSpot AI",
     period: "Spring 2026",
     tint: "sky",
     emoji: "🗽",
     eli: {
-      kid: "Want to open a lemonade stand in New York? Five robot helpers look at maps, people and trains and pick the best corner. One robot's whole job is to ask \"are you sure?\"",
+      question: "What if the recommended neighborhood looks promising but the numbers disagree?",
+      answer: "A critic checks the recommendation against the underlying analysis. It can send the agents back to reassess a location before it appears in the report.",
       recruiter: "A live multi-agent app that turns NYC open data into a location recommendation, with a critic agent that rejects answers the data does not support.",
     },
     what: "A multi-agent analyst that recommends where in New York City to open a business, using live city data.",
@@ -812,13 +815,15 @@ export const entries: Entry[] = [
   },
   {
     slug: "buywise",
+    focus: "A product score that respects your priorities and deal breakers.",
     kind: "project",
     name: "BuyWise",
     period: "Spring 2026",
     tint: "butter",
     emoji: "🛒",
     eli: {
-      kid: "Before buying a toy you could read a million reviews. Or this reads them for you and gives one score, using math, the same way every time.",
+      question: "If a product gets great reviews but misses your most important requirement, should it still rank highly?",
+      answer: "BuyWise treats a missed deal breaker as a separate penalty. High ratings on less important features cannot simply average the problem away.",
       recruiter: "Review aggregation with an explainable, repeatable score: an LLM reads, a formula decides, and every claim links to its source.",
     },
     what: "A shopping assistant that turns scattered reviews and videos into one personalized score for a product.",
@@ -863,13 +868,15 @@ export const entries: Entry[] = [
   },
   {
     slug: "pace",
+    focus: "Helping parents write calmer messages in tense moments.",
     kind: "project",
     name: "PACE",
     period: "Spring 2026",
     tint: "rose",
     emoji: "💬",
     eli: {
-      kid: "When a grown-up is mad at their teenager, this helps them write a kind message. And if something sounds really serious, it points to real help instead.",
+      question: "When should a communication assistant help a parent draft a message, and when should it direct them to support instead?",
+      answer: "PACE checks for signs of immediate distress before drafting a response. If it detects a crisis, it skips the writing step and offers support resources.",
       recruiter: "An LLM product with safety engineering around it: a guard before the model, a crisis backstop and a 30-case evaluation harness.",
     },
     team: "Team project",

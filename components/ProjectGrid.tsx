@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { roles, type Role } from "@/content/site";
 import { projects } from "@/content/work";
 import { ProjectCard } from "./Cards";
@@ -8,6 +8,18 @@ import { Reveal } from "./Reveal";
 
 export function ProjectGrid() {
   const [role, setRole] = useState<Role | null>(null);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("role");
+    setRole(roles.find(r => r.id === requested)?.id ?? null);
+  }, []);
+
+  function filter(next: Role | null) {
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set("role", next);
+    else url.searchParams.delete("role");
+    window.history.replaceState(null, "", url);
+    setRole(next);
+  }
   const shown = role ? projects.filter((p) => p.lens.includes(role)) : projects;
 
   return (
@@ -19,7 +31,7 @@ export function ProjectGrid() {
             key={r.label}
             type="button"
             aria-pressed={role === r.id}
-            onClick={() => setRole(r.id as Role | null)}
+            onClick={() => filter(r.id)}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
               role === r.id ? "bg-ink text-bg" : "bg-card text-acc shadow-soft hover:-translate-y-0.5"
             }`}
@@ -31,9 +43,9 @@ export function ProjectGrid() {
       <p className="mt-3 text-sm text-mut" aria-live="polite">
         {role ? `${shown.length} of ${projects.length} projects are most relevant to this role.` : `All ${projects.length} projects.`}
       </p>
-      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-6 md:grid-cols-2">
         {shown.map((p, i) => (
-          <Reveal key={`${role}-${p.slug}`} delay={(i % 3) * 90} className="flex">
+          <Reveal key={`${role}-${p.slug}`} delay={(i % 2) * 90} className="flex min-w-0">
             <ProjectCard entry={p} />
           </Reveal>
         ))}

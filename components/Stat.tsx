@@ -5,7 +5,7 @@ import { Info } from "lucide-react";
 import { CountUp } from "./CountUp";
 import type { Metric } from "@/content/work";
 
-export function Stat({ metric, className = "" }: { metric: Metric; className?: string }) {
+export function Stat({ metric, compact = false, inline = false, overlay = false, prefix }: { metric: Metric; compact?: boolean; inline?: boolean; overlay?: boolean; prefix?: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -23,7 +23,7 @@ export function Stat({ metric, className = "" }: { metric: Metric; className?: s
   }, [open]);
 
   return (
-    <div ref={ref} className={`relative ${className}`} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div ref={ref} className="relative min-w-0 flex-1" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -32,19 +32,22 @@ export function Stat({ metric, className = "" }: { metric: Metric; className?: s
         aria-expanded={open}
         className="group block w-full text-left"
       >
-        <span className="block font-display text-[42px] leading-none sm:text-5xl">
-          <CountUp value={metric.value} />
+        {prefix && <span className="text-sm">{prefix}{" "}</span>}
+        <span className={inline ? "text-sm font-bold" : `block font-display leading-none ${compact ? "text-3xl lg:text-4xl" : "text-[42px] sm:text-5xl"}`}>
+          {inline ? metric.value : <CountUp value={metric.value} />}
         </span>
-        <span className="mt-2 flex items-start gap-1.5 text-sm text-mut">
-          {metric.label}
-          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-acc opacity-60 transition group-hover:opacity-100" aria-hidden />
+        <span className={inline ? "text-sm" : "mt-2 flex items-start gap-1.5 text-sm text-mut"}>
+          {" "}{metric.label}{" "}
+          <Info className="inline-block h-3.5 w-3.5 shrink-0 align-middle text-acc opacity-60 transition group-hover:opacity-100" aria-hidden />
         </span>
         <span className="sr-only">Show where this number comes from</span>
       </button>
       {open && (
         <div
           role="note"
-          className="rise absolute left-0 top-full z-30 mt-2 w-64 rounded-2xl bg-card p-4 text-[13px] leading-relaxed text-ink shadow-lift"
+          className={`rise absolute z-30 max-w-sm rounded-2xl border border-line bg-card p-4 text-[13px] leading-relaxed text-ink shadow-lift ${
+            inline || overlay ? "bottom-full left-0 mb-1 w-full" : compact ? "bottom-full right-0 mb-1 w-[min(245px,70vw)]" : "left-0 top-full mt-2 w-full"
+          }`}
         >
           <span className="kicker mb-1 block">Where this comes from</span>
           {metric.source}

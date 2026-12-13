@@ -52,6 +52,7 @@
 
   body {
     @apply bg-bg text-ink;
+    min-height: 100svh;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -83,7 +84,7 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1140px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
   }
 
   .tile {
@@ -123,8 +124,17 @@
   pointer-events: none;
 }
 
-.photo-blob {
-  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 14% 0;
+  border-top: 2px solid currentColor;
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+
+.nav-link:is(:hover, [aria-current])::after {
+  transform: scaleX(1);
 }
 
 @keyframes rise {
@@ -349,17 +359,9 @@ pre,
   animation: bubble-pop 0.35s ease-out forwards;
 }
 
-/* springy reveal and squishy buttons */
-.js .reveal {
-  transform: translateY(26px) scale(0.95);
-  transition:
-    opacity 0.5s ease-out,
-    transform 0.65s cubic-bezier(0.3, 1.45, 0.5, 1);
-}
-
 .btn:active,
 button:active {
-  transform: scale(0.94);
+  transform: scale(0.98);
 }
 
 @keyframes caret {

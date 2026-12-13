@@ -28,16 +28,16 @@ export default function EntryPage({ params }: { params: { slug: string } }) {
   const next = group[(group.indexOf(e) + 1) % group.length];
 
   return (
-    <article className="wrap pt-10 sm:pt-14">
-      <Link href={isProject ? "/projects/" : "/experience/"} className="inline-flex items-center gap-1.5 text-sm font-semibold text-acc">
+    <article className="wrap pt-5 sm:pt-8">
+      <Link href={isProject ? "/projects/" : `/experience/#${e.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-acc">
         <ArrowLeft className="h-4 w-4" /> {isProject ? "All projects" : "All experience"}
       </Link>
 
-      <header className={`tile relative mt-5 sm:p-10 ${tintBg[e.tint]}`}>
-        <Mark entry={e} big className="absolute -top-5 right-6 !shadow-lift sm:right-10" />
+      <header className={`tile relative mt-5 sm:p-8 ${tintBg[e.tint]}`}>
+        <Mark entry={e} big className="absolute right-5 top-3 sm:right-8 sm:top-8" />
         <p className="kicker">{isProject ? "Project" : e.kind === "research" ? "Research" : "Experience"}</p>
-        <h1 className="mt-3 max-w-3xl pr-28 text-4xl sm:pr-44 leading-[1.08] sm:text-[52px]">{heading(e)}</h1>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <h1 className="mt-6 text-3xl leading-[1.12] tracking-tight sm:mt-3 sm:pr-40 sm:text-[44px]">{heading(e)}</h1>
+        <div className="mt-4 flex flex-wrap gap-2">
           <span className="chip">{e.period}</span>
           {e.place && <span className="chip">{e.place}</span>}
           {isProject && <span className="chip">{e.team ?? "Solo project"}</span>}

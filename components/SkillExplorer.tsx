@@ -45,7 +45,7 @@ export function SkillExplorer() {
   // until someone interacts, walk through a few skills so the connections are visible
   useEffect(() => {
     const el = ref.current;
-    if (touched || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (touched || !el || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1023px)").matches) return;
     let i = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
     const io = new IntersectionObserver(
@@ -76,7 +76,7 @@ export function SkillExplorer() {
 
   return (
     <div ref={ref} className="grid gap-4 lg:grid-cols-[1.5fr_1fr]" onMouseLeave={() => touched && setHot(null)}>
-      <div className="tile flex flex-col justify-around gap-6 bg-card shadow-soft">
+      <div className="tile flex flex-col justify-center gap-7 bg-card shadow-soft">
         {skills.map((g) => (
           <div key={g.group}>
             <h3 className="font-sans text-xs font-bold uppercase tracking-[0.08em] text-acc">{g.group}</h3>
@@ -93,7 +93,7 @@ export function SkillExplorer() {
                     onFocus={() => point({ skill: s.name })}
                     onClick={() => point({ skill: s.name })}
                     className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition duration-300 ${
-                      on ? "scale-110 bg-ink text-bg shadow-lift" : hot ? "bg-lav/50 text-ink opacity-40" : "bg-lav text-ink"
+                      on ? "scale-105 bg-ink text-bg shadow-soft" : hot ? "bg-lav/50 text-mut" : "bg-lav text-ink"
                     }`}
                   >
                     {s.name}
@@ -101,11 +101,20 @@ export function SkillExplorer() {
                 );
               })}
             </div>
+            {touched && hot && "skill" in hot && g.items.some((s) => s.name === hot.skill) && (
+              <div className="mt-3 flex flex-wrap gap-2 lg:hidden" aria-live="polite">
+                {entries.filter((e) => workOn(e.slug)).map((e) => (
+                  <Link key={e.slug} href={`/work/${e.slug}/`} className="inline-flex items-center gap-1 rounded-lg bg-mint px-3 py-2 text-xs font-semibold text-mint-ink">
+                    {e.name} <ArrowUpRight size={14} />
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
 
-      <div className="tile bg-lav/60">
+      <div className="tile hidden bg-lav/60 lg:block">
         <p className="flex items-baseline justify-between gap-3 font-sans text-xs font-bold uppercase tracking-[0.08em] text-acc" aria-live="polite">
           <span>{hot && "skill" in hot ? hot.skill : "Used in"}</span>
           {hot && "skill" in hot && (
@@ -114,7 +123,7 @@ export function SkillExplorer() {
             </span>
           )}
         </p>
-        <ul className="mt-3 space-y-1.5">
+        <ul className="mt-3 space-y-0.5">
           {entries.map((e) => {
             const on = workOn(e.slug);
             return (
@@ -123,8 +132,8 @@ export function SkillExplorer() {
                   href={`/work/${e.slug}/`}
                   onMouseEnter={() => point({ work: e.slug })}
                   onFocus={() => point({ work: e.slug })}
-                  className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[15px] font-semibold transition duration-300 ${
-                    on ? "translate-x-1 bg-card shadow-soft" : hot ? "opacity-35" : "bg-card/60"
+                  className={`group flex items-center gap-3 rounded-2xl px-3.5 py-2 text-sm font-semibold transition duration-300 ${
+                    on ? "translate-x-1 bg-card shadow-soft" : hot ? "text-mut" : "bg-card/60"
                   }`}
                 >
                   <span className={`h-3 w-3 shrink-0 rounded-full ring-2 ring-card ${tintBg[e.tint]}`} aria-hidden />

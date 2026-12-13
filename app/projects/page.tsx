@@ -10,15 +10,12 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <section className="wrap pt-14 sm:pt-20">
+    <section className="wrap pt-7 sm:pt-10">
       <p className="kicker">Projects</p>
-      <h1 className="mt-3 text-5xl leading-[1.05] sm:text-6xl">
-        Things I <span className="grad-text italic">built.</span>
+      <h1 className="mt-3 text-4xl leading-[1.05] sm:text-6xl">
+        Selected <span className="grad-text italic">projects.</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mut">
-        Each card is the one-minute version. Open one for the story: the problem, how it works, and the plot twists.
-      </p>
-      <div className="mt-9">
+      <div className="mt-7">
         <ProjectGrid />
       </div>
       <a href={site.github} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-1.5 font-semibold text-acc">

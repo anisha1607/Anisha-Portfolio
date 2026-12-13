@@ -1,24 +1,33 @@
+import { Activity, Building2, Cpu, MessagesSquare, ScanEye, Search, ShoppingCart } from "lucide-react";
 import { asset } from "@/content/site";
 import type { Entry } from "@/content/work";
 
-/** The company logo for jobs, or the emoji sticker for everything else. Logos sit on white in both themes. */
+const symbols: Record<string, typeof Cpu> = {
+  "vllm-int8": Cpu,
+  "steel-slag": Search,
+  scriptsim: ScanEye,
+  "churn-doctor": Activity,
+  "urbanspot-ai": Building2,
+  buywise: ShoppingCart,
+  pace: MessagesSquare,
+};
+
 export function Mark({ entry, big = false, className = "" }: { entry: Entry; big?: boolean; className?: string }) {
-  const box = big ? "h-20 sm:h-24" : "h-14";
+  const box = big ? "h-10 sm:h-16" : "h-12";
+  const Icon = symbols[entry.slug] || Cpu;
   if (!entry.logo)
     return (
       <span
         aria-hidden
-        className={`sticker grid shrink-0 place-items-center bg-card shadow-soft ${box} ${
-          big ? "w-20 rounded-3xl text-[42px] sm:w-24 sm:text-[52px]" : "w-14 rounded-2xl text-3xl"
-        } ${className}`}
+        className={`grid aspect-square shrink-0 place-items-center rounded-xl bg-card text-acc ${box} ${className}`}
       >
-        {entry.emoji}
+        <Icon size={24} strokeWidth={1.6} />
       </span>
     );
   return (
-    <span className={`sticker inline-grid shrink-0 place-items-center bg-white shadow-soft ${box} ${big ? "rounded-3xl px-5" : "rounded-2xl px-3.5"} ${className}`}>
+    <span className={`inline-grid shrink-0 place-items-center rounded-xl bg-white px-3.5 ${box} ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={asset(entry.logo)} alt={`${entry.name} logo`} className={`w-auto object-contain ${big ? "h-12 max-w-[150px] sm:h-14" : "h-8 max-w-[110px]"}`} />
+      <img src={asset(entry.logo)} alt={`${entry.name} logo`} className={`w-auto object-contain ${big ? "h-6 max-w-[85px] sm:h-10 sm:max-w-[125px]" : "h-8 max-w-[110px]"}`} />
     </span>
   );
 }

@@ -5,37 +5,38 @@ import { ChevronDown } from "lucide-react";
 import type { Entry } from "@/content/work";
 
 const voices = [
-  { id: "kid", label: "a five-year-old", icon: "🧸" },
-  { id: "recruiter", label: "a recruiter", icon: "💼" },
-  { id: "engineer", label: "an engineer", icon: "🛠️" },
+  { id: "engineer", label: "Overview" },
+  { id: "question", label: "Question" },
+  { id: "recruiter", label: "Impact" },
 ] as const;
 
 /** The same project, explained three ways. */
 export function Explain({ entry }: { entry: Entry }) {
-  const [voice, setVoice] = useState<(typeof voices)[number]["id"]>("recruiter");
-  const text = voice === "engineer" ? entry.what : entry.eli[voice];
+  const [voice, setVoice] = useState<(typeof voices)[number]["id"]>("engineer");
 
   return (
     <div className="mt-6">
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Choose who this is explained to">
-        <span className="text-sm font-semibold text-mut">Explain it to</span>
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Summary view">
         {voices.map((v) => (
           <button
             key={v.id}
             type="button"
             aria-pressed={voice === v.id}
             onClick={() => setVoice(v.id)}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition duration-200 hover:-rotate-2 hover:scale-105 ${
+            className={`rounded-full px-3 py-2 text-xs font-semibold transition duration-200 hover:-translate-y-0.5 sm:text-sm ${
               voice === v.id ? "bg-ink text-bg" : "bg-card/80 text-ink"
             }`}
           >
-            <span aria-hidden>{v.icon}</span> {v.label}
+            {v.label}
           </button>
         ))}
       </div>
-      <p key={voice} className="rise mt-4 max-w-2xl text-xl leading-relaxed sm:text-[22px]" aria-live="polite">
-        {text}
-      </p>
+      <div aria-live="polite" className="mt-4 max-w-3xl text-base leading-relaxed sm:text-lg">
+        <p key={voice} className="rise">
+          {voice === "engineer" ? entry.what : entry.eli[voice]}
+          {voice === "question" && entry.eli.answer && <span className="mt-2 block text-base">{entry.eli.answer}</span>}
+        </p>
+      </div>
     </div>
   );
 }
@@ -112,7 +113,7 @@ export function Details({ items, label }: { items: string[]; label: string }) {
         onClick={() => setOpen(!open)}
         className="inline-flex items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-semibold text-acc shadow-soft transition hover:scale-105"
       >
-        {open ? "Okay, that's enough detail" : label}
+        {open ? "Show less" : label}
         <ChevronDown className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (

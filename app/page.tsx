@@ -1,99 +1,89 @@
 import Link from "next/link";
-import { ArrowRight, FileText, Github, Linkedin } from "lucide-react";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { AskBar } from "@/components/AskBar";
-import { Bubbles } from "@/components/Bubbles";
+import { WorkPortrait } from "@/components/WorkPortrait";
+import { Linework } from "@/components/Linework";
 import { Tilt } from "@/components/Tilt";
-import { site } from "@/content/site";
+import { roles, site } from "@/content/site";
 import { jobs, projects } from "@/content/work";
+import "./home.css";
 
 const sections = [
   {
     href: "/experience/",
     title: "Experience",
-    icon: "💼",
+    shape: "contours",
     tint: "bg-lav",
-    note: `${jobs.slice(0, 3).map((j) => j.name).join(" · ")} and ${jobs.length - 3} more`,
+    note: `Amazon, Shell + ${jobs.length - 2} more`,
   },
   {
     href: "/projects/",
     title: "Projects",
-    icon: "🧪",
+    shape: "signal",
     tint: "bg-peach",
-    note: `${projects.length} projects in RAG, multi-agent systems, GPU performance and applied ML`,
+    note: `${projects.length} AI and ML projects`,
   },
   {
     href: "/about/",
     title: "About",
-    icon: "👋",
+    shape: "orbit",
     tint: "bg-mint",
-    note: "Education, skills and awards",
+    note: "My background & interests",
   },
-];
+] as const;
 
 export default function Home() {
   return (
-    <>
-      <section className="wrap relative z-10 grid items-center gap-12 pt-6 sm:pt-8 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
-        <div className="rise">
-          <span className="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-[13px] font-semibold text-mint-ink">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-mint-ink" aria-hidden /> {site.openTo}
-          </span>
-          <h1 className="mt-6 text-[52px] leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[68px]">
-            I make data and AI <span className="grad-text italic">tell the truth.</span>
-          </h1>
-          <p className="mt-4 max-w-[520px] text-lg leading-relaxed text-mut sm:text-[19px]">{site.intro}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+    <div className="wrap home">
+      <section className="home-hero">
+        <div className="rise hero-copy">
+          <div className="flex items-center gap-4 text-xs font-semibold sm:text-[13px]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-2 text-mint-ink" title={site.openTo}>
+              <span className="h-2 w-2 rounded-full bg-[#28a974]" aria-hidden /> Open to US roles
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-mut"><MapPin size={15} />{site.location}</span>
+          </div>
+          <h1>Hi, I&apos;m <span className="grad-text italic">Anisha.</span></h1>
+          <p className="hero-role font-semibold">{site.tagline}</p>
+          <p className="hero-blurb">{site.intro}</p>
+          <nav aria-label="Roles I'm looking for" className="hero-targets">
+            <span className="font-semibold">Looking for</span>
+            {roles.map(role => (
+              <Link key={role.id} href={`/projects/?role=${role.id}`} aria-label={`See projects for ${role.label}`}>
+                {role.label} <ArrowUpRight size={13} aria-hidden />
+              </Link>
+            ))}
+          </nav>
+          <div className="hero-links flex items-center gap-2.5">
             <a className="btn btn-primary" href={site.resume} target="_blank" rel="noreferrer">
               <FileText className="h-4 w-4" /> View résumé
             </a>
-            <a className="btn" href={site.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin className="h-4 w-4" /> LinkedIn
+            <a className="social" aria-label="LinkedIn" title="LinkedIn" href={site.linkedin} target="_blank" rel="noreferrer">
+              <Linkedin size={19} />
             </a>
-            <a className="btn" href={site.github} target="_blank" rel="noreferrer">
-              <Github className="h-4 w-4" /> GitHub
+            <a className="social" aria-label="GitHub" title="GitHub" href={site.github} target="_blank" rel="noreferrer">
+              <Github size={19} />
+            </a>
+            <a className="social" aria-label="Email Anisha" title={site.email} href={`mailto:${site.email}`}>
+              <Mail size={19} />
             </a>
           </div>
+          <div className="hero-ask"><AskBar /></div>
         </div>
-        <div className="rise relative mx-auto w-full max-w-[380px] lg:max-w-[400px]" style={{ animationDelay: "0.12s" }}>
-          <Tilt>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={site.photo}
-              alt="Portrait of Anisha Gupta"
-              width={460}
-              height={460}
-              className="photo-blob block w-full border-[10px] border-card shadow-lift"
-            />
-          </Tilt>
-          <Bubbles />
-        </div>
+        <WorkPortrait />
       </section>
-
-      <section className="wrap pt-20 lg:pt-12" aria-label="Ask a question">
-        <AskBar />
-      </section>
-
-      <nav className="wrap grid gap-4 pt-5 md:grid-cols-3" aria-label="Sections">
-        {sections.map((x) => (
+      <nav className="grid gap-3 md:grid-cols-3 lg:gap-5" aria-label="Sections">
+        {sections.map(x => (
           <Tilt key={x.href} className="flex">
-            <Link
-            href={x.href}
-            className={`tile group flex w-full flex-col transition duration-300 hover:shadow-lift ${x.tint}`}
-          >
-            <span className="flex items-center justify-between">
-              <span className="font-display text-3xl">
-                <span aria-hidden className="sticker mr-2 inline-block">{x.icon}</span>
-                {x.title}
-              </span>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-card text-acc shadow-soft transition group-hover:translate-x-1">
-                <ArrowRight className="h-5 w-5" />
-              </span>
-            </span>
-            <span className="mt-2 text-[15px] leading-relaxed text-mut">{x.note}</span>
+            <Link href={x.href} className={`section-link ${x.tint}`}>
+              <Linework shape={x.shape} />
+              <span className="section-title font-display">{x.title}</span>
+              <span className="section-note">{x.note}</span>
+              <ArrowUpRight className="section-go" size={23} />
             </Link>
           </Tilt>
         ))}
       </nav>
-    </>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ import { Pipeline } from "./Pipeline";
 import { Stat } from "./Stat";
 import { Details, Picker, Twists } from "./StoryParts";
 
-type Chapter = { id: string; icon: string; title: string; body: React.ReactNode };
+type Chapter = { id: string; title: string; body: React.ReactNode };
 type Next = { href: string; label: string };
 
 const confettiColors = ["#C9B8FF", "#FFC2A6", "#A9EBCB", "#FFE48A", "#F9A8C9", "#A9D2FF"];
@@ -21,12 +21,54 @@ const Num = ({ n }: { n: number }) => (
 
 function Gist({ e }: { e: Entry }) {
   return (
-    <div className={`grid gap-4 sm:grid-cols-2 ${e.metrics.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+    <div className="grid gap-4 sm:grid-cols-2">
+      {e.slug === "amazon" && <FeedbackCoverage missing={parseFloat(e.metrics[1].value)} />}
       {e.metrics.map((m) => (
-        <div key={m.label} className="tile bg-card shadow-soft transition duration-300 hover:-rotate-1 hover:shadow-lift">
+        <div key={m.label} className="relative rounded-2xl bg-card p-5 shadow-soft hover:z-10 focus-within:z-10">
           <Stat metric={m} />
         </div>
       ))}
+    </div>
+  );
+}
+
+/** At this scale a single dot represents the share of answers that got feedback. */
+function FeedbackCoverage({ missing }: { missing: number }) {
+  const [automatic, setAutomatic] = useState(false);
+  const dots = 250;
+  const rated = Math.round(dots * (1 - missing / 100));
+  return (
+    <div className="grid items-center gap-5 rounded-2xl bg-card p-5 sm:col-span-2 md:grid-cols-[1fr_40%]">
+      <div>
+        <h3 className="text-2xl">Which answers get checked?</h3>
+        <div className="my-3 flex flex-wrap gap-2" role="group" aria-label="Compare coverage">
+          {["User feedback", "Automated checks"].map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={automatic === Boolean(i)}
+              onClick={() => setAutomatic(Boolean(i))}
+              className={`rounded-full px-3 py-2 text-xs font-semibold ${automatic === Boolean(i) ? "bg-ink text-bg" : "bg-mint text-ink"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="text-sm leading-relaxed text-mut" aria-live="polite">
+          {automatic
+            ? "My pipeline checks every response, even when the user leaves no rating. A check does not guarantee a correct answer."
+            : `Only about ${rated} in ${dots} messages received a rating. The rest gave us no direct signal about answer quality.`}
+        </p>
+      </div>
+      <div className="grid grid-cols-[repeat(25,1fr)] gap-1" aria-hidden>
+        {Array.from({ length: dots }, (_, i) => (
+          <span
+            key={i}
+            className={`aspect-square rounded-full motion-safe:transition-colors ${i < rated ? "bg-orange-500" : automatic ? "bg-acc" : "bg-line"}`}
+            style={{ transitionDelay: `${(i % 25) * 16}ms` }}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -123,8 +165,8 @@ function End({ e, next }: { e: Entry; next: Next }) {
         )}
       </div>
       <div className="rounded-2xl bg-ink p-6 text-bg">
-        <p className="font-display text-2xl">You read the whole thing.</p>
-        <p className="mt-1 text-sm opacity-80">That puts you ahead of most people. Want to hear it from me?</p>
+        <p className="font-display text-2xl">Curious about the details?</p>
+        <p className="mt-1 text-sm opacity-80">I&apos;d be happy to talk through the work.</p>
         <div className="mt-4 flex flex-col items-start gap-3">
           <CopyEmail className="btn !py-2 !text-sm" />
           <Link href={next.href} className="inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
@@ -137,38 +179,36 @@ function End({ e, next }: { e: Entry; next: Next }) {
 }
 
 function chapters(e: Entry, next: Next): Chapter[] {
-  const list: Chapter[] = e.metrics.length ? [{ id: "gist", icon: "🍿", title: "The short version", body: <Gist e={e} /> }] : [];
+  const list: Chapter[] = e.metrics.length ? [{ id: "gist", title: "Key numbers", body: <Gist e={e} /> }] : [];
 
   if (e.why)
     list.push({
       id: "why",
-      icon: "🤔",
-      title: "Okay, what's the problem?",
+      title: "The problem",
       body: <p className="max-w-3xl font-display text-2xl leading-snug sm:text-[30px]">{e.why}</p>,
     });
-  if (e.parts) list.push({ id: "parts", icon: "🧩", title: "What I actually worked on", body: <Picker items={e.parts} /> });
+  if (e.parts) list.push({ id: "parts", title: "My role", body: <Picker items={e.parts} /> });
   if (e.pipeline || e.bullets)
-    list.push({ id: "how", icon: "⚙️", title: e.pipeline ? "So how does it work?" : "What I did there", body: <How e={e} /> });
+    list.push({ id: "how", title: e.pipeline ? "How it works" : "What I built", body: <How e={e} /> });
   if (e.results || e.image || e.prs)
-    list.push({ id: "proof", icon: "📈", title: e.prs ? "Receipts" : "Did it work though?", body: <Proof e={e} /> });
+    list.push({ id: "proof", title: e.prs ? "Contributions" : "Results", body: <Proof e={e} /> });
   if (e.decisions || e.hard)
     list.push({
       id: "twists",
-      icon: "🌀",
-      title: "Plot twists",
+      title: "Trade-offs",
       body: (
         <>
           {e.decisions && <Twists items={e.decisions} />}
           {e.hard && (
             <>
-              <h3 className="mb-3 mt-8 text-2xl">What bit back</h3>
+              <h3 className="mb-3 mt-8 text-2xl">What proved difficult</h3>
               <Twists items={e.hard.map((h) => ({ choice: h.title, why: h.body }))} />
             </>
           )}
         </>
       ),
     });
-  list.push({ id: "end", icon: "🎬", title: "The end", body: <End e={e} next={next} /> });
+  list.push({ id: "end", title: "Explore further", body: <End e={e} next={next} /> });
   return list;
 }
 
@@ -185,7 +225,7 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
       const to = Math.max(0, Math.min(last, n));
       setI(to);
       if (to === last) setParty(true);
-      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      top.current?.scrollIntoView({ block: "start" });
     },
     [last],
   );
@@ -246,9 +286,7 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
               i === n ? "bg-ink text-bg shadow-lift" : n < i ? "bg-lav text-acc" : "bg-card text-mut shadow-soft hover:-translate-y-0.5"
             }`}
           >
-            <span aria-hidden className={i === n ? "wiggle inline-block" : ""}>
-              {c.icon}
-            </span>
+            <span aria-hidden className="font-mono text-xs opacity-75">{String(n + 1).padStart(2, "0")}</span>
             {c.title}
           </button>
         ))}
@@ -257,12 +295,9 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
         <div className="h-full rounded-full bg-acc transition-all duration-500" style={{ width: `${((i + 1) / list.length) * 100}%` }} />
       </div>
 
-      <section key={list[i].id} role="tabpanel" className={`rise tile mt-4 min-h-[22rem] sm:p-9 ${i % 2 ? "bg-lav/60" : tintBg[entry.tint]}`}>
+      <section key={list[i].id} role="tabpanel" className={`rise tile mt-4 ${i % 2 ? "bg-lav/60" : tintBg[entry.tint]}`}>
         <h2 className="mb-6 text-3xl sm:text-4xl">
-          <span aria-hidden className="mr-2">
-            {list[i].icon}
-          </span>
-          {list[i].title}
+          {list[i].id === "how" && entry.pipelineTitle || list[i].title}
         </h2>
         {list[i].body}
       </section>

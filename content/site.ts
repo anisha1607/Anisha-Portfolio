@@ -6,24 +6,43 @@ export const site = {
   name: "Anisha Gupta",
   role: "Data Scientist",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://anisha1607.github.io",
-  tagline: "I make data and AI tell the truth.",
+  tagline: "I like my what-ifs with a working demo.",
   description:
     "Anisha Gupta is a data scientist who builds and evaluates LLM systems. Previously Amazon and Shell. MS in Data Science at Columbia.",
-  intro:
-    "Hi, I'm Anisha, a data scientist. I build models, experiments and LLM systems, and then I measure whether they actually work. Most recently at Amazon and Shell, and finishing my MS in Data Science at Columbia this December.",
+  intro: "When an idea gets stuck in my head, I build the smallest version someone can try. Then I hand it over and see what they do that I never thought to test.",
   email: "ag5213@columbia.edu",
   linkedin: "https://www.linkedin.com/in/anisha-gupta01",
   github: "https://github.com/anisha1607",
   location: "New York, NY",
   resume: asset("/Anisha_Gupta_Resume.pdf"),
-  photo: asset("/anisha.png"),
+  photo: asset("/anisha-waterfront.webp"),
+  portrait: asset("/portrait.webp"),
   openTo: "Open to Data Scientist, ML Engineer and AI Engineer roles in the US",
+};
+
+export const about = {
+  opening: "I live in New York now, but when I say “back home,” I mean Mumbai. And after a couple of years as a data scientist, I get to call myself a student again.",
+  paragraphs: [
+    "When I left Mumbai to study computer science in Vellore, a lot of the fun was in getting an idea to work at all. It still is, if I’m honest.",
+    "Working in Bangalore changed what I was proud of. At Shell, I built a tool to catch errors in safety reports. The part I liked best was thinking about the time it gave back to the people who’d been checking those reports one by one.",
+    "By the time I came to Columbia for my master’s in data science, I had a question I wanted to get better at answering: when someone else has to rely on something I’ve built, how do I know it’s good enough?",
+    "I think about that a lot in my research here. Our team used AI to look for vitamin exposures in emergency room notes. What looks like a few lines of text on my screen is, for someone else, a day that went very differently than they expected.",
+    "I still love getting a model to work. I just spend a lot more time now thinking about the person on the other side of it.",
+  ],
+  journey: [
+    { city: "Mumbai", chapter: "Home", note: "The short answer to “Where are you from?” The longer one takes a few more stops." },
+    { city: "Vellore", chapter: "Undergrad", note: "At VIT, I studied computer science and engineering with a focus on data science." },
+    { city: "Bangalore", chapter: "First jobs", note: "I went from writing code for open-source AI agents at Contlo to building tools for safety teams at Shell." },
+    { city: "New York", chapter: "Grad school", note: "At Columbia, I've been exploring how language models can help researchers make sense of emergency room notes." },
+  ],
 };
 
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/experience/", label: "Experience" },
   { href: "/projects/", label: "Projects" },
+  { href: "/education/", label: "Education" },
+  { href: "/skills/", label: "Skills & Awards" },
   { href: "/about/", label: "About" },
   { href: "/ask/", label: "Ask" },
 ];

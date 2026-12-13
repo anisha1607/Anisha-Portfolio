@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 
 const examples = ["What did she build at Amazon?", "Has she worked with RAG?", "How does she evaluate LLMs?"];
 
@@ -10,14 +10,14 @@ const examples = ["What did she build at Amazon?", "Has she worked with RAG?", "
 export function AskBar() {
   const router = useRouter();
   const [q, setQ] = useState("");
-  const [hint, setHint] = useState("");
+  const [hint, setHint] = useState(examples[0]);
 
   // type the example questions into the empty box, one after another
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setHint("Ask my portfolio anything");
     let which = 0;
-    let at = 0;
-    let dir = 1;
+    let at = examples[0].length;
+    let dir = -1;
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
       const text = examples[which];
@@ -28,45 +28,36 @@ export function AskBar() {
       if (at === 0) (dir = 1), (which = (which + 1) % examples.length), (wait = 350);
       timer = setTimeout(tick, wait);
     };
-    timer = setTimeout(tick, 900);
+    timer = setTimeout(tick, 3200);
     return () => clearTimeout(timer);
   }, []);
 
-  const go = (text: string) => text.trim() && router.push(`/ask/?q=${encodeURIComponent(text.trim())}`);
+  const go = () => {
+    const question = q.trim() || examples.find((example) => example.startsWith(hint));
+    router.push(question ? `/ask/?q=${encodeURIComponent(question)}` : "/ask/");
+  };
 
   return (
     <div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          go(q);
+          go();
         }}
-        className="flex items-center gap-2 rounded-full bg-card p-2 pl-5 shadow-soft transition focus-within:shadow-lift"
+        className="flex items-center gap-2 rounded-full border border-ink/15 bg-card p-1.5 pl-4 shadow-soft transition focus-within:border-acc focus-within:shadow-lift"
       >
-        <Sparkles className="h-5 w-5 shrink-0 text-acc" aria-hidden />
+        <Search className="h-4 w-4 shrink-0 text-acc" aria-hidden />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={hint || " "}
           aria-label="Ask a question about Anisha's work"
-          className="min-w-0 flex-1 bg-transparent py-2 outline-none placeholder:text-mut"
+          className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-mut"
         />
-        <button type="submit" aria-label="Ask" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-bg transition hover:scale-105">
+        <button type="submit" aria-label="Ask" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lav text-ink transition hover:scale-105">
           <ArrowRight className="h-5 w-5" />
         </button>
       </form>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {examples.map((x) => (
-          <button
-            key={x}
-            type="button"
-            onClick={() => go(x)}
-            className="rounded-full bg-card/70 px-3.5 py-1.5 text-[13px] font-medium text-acc transition hover:-translate-y-0.5 hover:bg-card"
-          >
-            {x}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
