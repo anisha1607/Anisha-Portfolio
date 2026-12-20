@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { RouteLink as Link } from "./RouteLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitPullRequest } from "lucide-react";
 import { asset } from "@/content/site";
@@ -21,13 +21,12 @@ const Num = ({ n }: { n: number }) => (
 
 function Gist({ e }: { e: Entry }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="story-numbers">
       {e.slug === "amazon" && <FeedbackCoverage missing={parseFloat(e.metrics[1].value)} />}
-      {e.metrics.map((m) => (
-        <div key={m.label} className="relative rounded-2xl bg-card p-5 shadow-soft hover:z-10 focus-within:z-10">
-          <Stat metric={m} />
-        </div>
-      ))}
+      <div className="metric-list">
+        {e.metrics.map((m) => <div key={m.label}><Stat metric={m} /></div>)}
+      </div>
+      {e.metrics.length === 1 && <p className="text-lg leading-relaxed">{e.eli.answer ?? e.focus}</p>}
     </div>
   );
 }
@@ -38,7 +37,7 @@ function FeedbackCoverage({ missing }: { missing: number }) {
   const dots = 250;
   const rated = Math.round(dots * (1 - missing / 100));
   return (
-    <div className="grid items-center gap-5 rounded-2xl bg-card p-5 sm:col-span-2 md:grid-cols-[1fr_40%]">
+    <div className="mb-6 grid items-center gap-5 rounded-2xl bg-card p-5 md:grid-cols-[1fr_40%]">
       <div>
         <h3 className="text-2xl">Which answers get checked?</h3>
         <div className="my-3 flex flex-wrap gap-2" role="group" aria-label="Compare coverage">
@@ -219,6 +218,14 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
   const [i, setI] = useState(0);
   const [party, setParty] = useState(false);
   const top = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const row = tabs.current;
+    const selected = row?.children[i] as HTMLElement | undefined;
+    if (!row || !selected || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft = selected.offsetLeft - (row.clientWidth - selected.offsetWidth) / 2;
+  }, [i]);
 
   const go = useCallback(
     (n: number) => {
@@ -240,7 +247,7 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
   // arrow keys turn the page
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest("input, textarea")) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
       if (e.key === "ArrowRight") go(i + 1);
       if (e.key === "ArrowLeft") go(i - 1);
     };
@@ -274,7 +281,7 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
           />
         ))}
 
-      <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Chapters">
+      <div ref={tabs} className="story-tabs relative" role="tablist" aria-label="Chapters">
         {list.map((c, n) => (
           <button
             key={c.id}
@@ -282,23 +289,17 @@ export function Story({ entry, next }: { entry: Entry; next: Next }) {
             role="tab"
             aria-selected={i === n}
             onClick={() => go(n)}
-            className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-300 ${
-              i === n ? "bg-ink text-bg shadow-lift" : n < i ? "bg-lav text-acc" : "bg-card text-mut shadow-soft hover:-translate-y-0.5"
-            }`}
+            className="flex shrink-0 items-center gap-2 py-3 text-sm font-semibold"
           >
             <span aria-hidden className="font-mono text-xs opacity-75">{String(n + 1).padStart(2, "0")}</span>
             {c.title}
           </button>
         ))}
       </div>
-      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-lav">
-        <div className="h-full rounded-full bg-acc transition-all duration-500" style={{ width: `${((i + 1) / list.length) * 100}%` }} />
-      </div>
-
-      <section key={list[i].id} role="tabpanel" className={`rise tile mt-4 ${i % 2 ? "bg-lav/60" : tintBg[entry.tint]}`}>
-        <h2 className="mb-6 text-3xl sm:text-4xl">
+      <section key={list[i].id} role="tabpanel" aria-label={list[i].title} className={`rise story-chapter ${list[i].id === "gist" ? "" : tintBg[entry.tint]}`}>
+        {list[i].id !== "gist" && <h2 className="mb-5 text-3xl sm:text-4xl">
           {list[i].id === "how" && entry.pipelineTitle || list[i].title}
-        </h2>
+        </h2>}
         {list[i].body}
       </section>
 

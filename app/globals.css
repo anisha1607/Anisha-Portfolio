@@ -124,7 +124,27 @@
   pointer-events: none;
 }
 
-.nav-link::after {
+[data-atmosphere="experience"], [data-atmosphere="skills"] {
+  --blob-1: rgb(var(--mint));
+  --blob-2: rgb(var(--lav));
+}
+[data-atmosphere="projects"], [data-atmosphere="work"] {
+  --blob-1: rgb(var(--peach));
+  --blob-2: rgb(var(--sky));
+}
+[data-atmosphere="about"], [data-atmosphere="education"] {
+  --blob-1: rgb(var(--sky));
+  --blob-3: rgb(var(--rose));
+}
+
+.site-nav { view-transition-name: masthead; }
+.nav-ink {
+  position: absolute;
+  inset: auto 14% 0;
+  border-top: 2px solid currentColor;
+  view-transition-name: nav-ink;
+}
+.nav-link:not([aria-current])::after {
   content: "";
   position: absolute;
   inset: auto 14% 0;
@@ -133,10 +153,31 @@
   transition: transform .25s;
 }
 
-.nav-link:is(:hover, [aria-current])::after {
+.nav-link:hover::after {
   transform: scaleX(1);
 }
 
+.sky-toggle { position: relative; overflow: hidden; }
+.sky-toggle svg { position: absolute; }
+.sky-toggle .lucide-sun, [data-theme=dark] .sky-toggle .lucide-moon { transform: translateY(30px) rotate(90deg); }
+[data-theme=dark] .sky-toggle .lucide-sun { transform: none; color: #ffdc9b; }
+.night-sky { opacity: 0; }
+[data-theme=dark] .night-sky { opacity: 1; }
+[data-theme=dark] .day-sky { opacity: 0; }
+[data-theme=dark] .lit-window { fill: #ffdf94; filter: drop-shadow(0 0 3px #ffc26890); }
+@media (prefers-reduced-motion: no-preference) {
+  .sky-toggle svg { transition: transform .5s cubic-bezier(.25,.7,.18,1); }
+  .blob { transition: transform .6s ease-out, background-color .8s; }
+  body, .site-nav, .campus-card { transition: background-color .5s, color .35s; }
+  .night-sky, .day-sky, .lit-window, .campus *, .demo-street svg *:not(.city-train, .city-pin) {
+    transition: fill .5s, opacity .48s, stroke .5s;
+  }
+  ::view-transition-group(*) { animation-duration: .36s; animation-timing-function: cubic-bezier(.26,.74,.24,1); }
+  ::view-transition-group(nav-ink) { z-index: 10; }
+  ::view-transition-group(masthead) { z-index: 9; }
+  html:active-view-transition .page-in { animation: none; }
+  html:active-view-transition .reveal { opacity: 1; transform: none; }
+}
 @keyframes rise {
   from {
     opacity: 0;

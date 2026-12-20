@@ -49,6 +49,16 @@
 [data-theme=dark] .demo-sound { stroke: #8edcc3; }
 [data-theme=dark] .demo-pressure { stroke: #ffb48d; }
 .demo-street { background: rgb(var(--sky)); }
+[data-theme=dark] .demo-street {
+  --street-sky: #211e49;
+  --street-far: #51477e;
+  --street-near: #37365c;
+  --street-wall: #635779;
+  --facade-0: #b97973;
+  --facade-1: #927dc5;
+  --facade-2: #629896;
+  --tree: #43847b;
+}
 .demo-street figcaption { padding: 10px 14px; font-size: 14px; line-height: 1.45; }
 .ticket-screen {
   padding: 10px;

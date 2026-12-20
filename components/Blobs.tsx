@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const blobs = [
   { cls: "-right-16 -top-20 h-[420px] w-[420px]", color: "var(--blob-1)", depth: 28 },
@@ -10,6 +11,7 @@ const blobs = [
 
 /** Soft background blobs that drift a little with the pointer. */
 export function Blobs() {
+  const section = usePathname().split("/")[1];
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export function Blobs() {
   }, []);
 
   return (
-    <>
+    <div data-atmosphere={section} aria-hidden>
       {blobs.map((b, i) => (
         <div
           key={b.cls}
@@ -41,10 +43,10 @@ export function Blobs() {
             refs.current[i] = el;
           }}
           className={`blob ${b.cls}`}
-          style={{ background: b.color, transition: "transform 0.6s ease-out" }}
+          style={{ backgroundColor: b.color }}
           aria-hidden
         />
       ))}
-    </>
+    </div>
   );
 }

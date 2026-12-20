@@ -256,8 +256,18 @@ html:has(.demo-dialog[open]) { overflow: hidden; }
   box-shadow: 0 22px 50px -28px rgb(var(--shadow) / .45);
 }
 
-[data-theme="dark"] .portrait-frame {
-  background: radial-gradient(at 20% 80%, #ad8198, transparent 65%), linear-gradient(135deg, color-mix(in srgb, var(--photo-light) 60%, #342952), #55799c);
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at 25% 72%, #ffc79e, transparent 60%),
+    radial-gradient(ellipse at 75% 46%, color-mix(in srgb, var(--photo-light) 62%, #705989), transparent 65%), #514479;
+  transition: opacity .6s;
+}
+[data-theme="dark"] .portrait-frame::before { opacity: 1; }
+[data-theme="dark"] .portrait-frame img {
+  filter: drop-shadow(0 0 14px #ffd8a83b) sepia(.09);
 }
 
 @media (max-width: 980px) {

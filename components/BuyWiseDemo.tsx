@@ -4,7 +4,7 @@ import { useState } from "react";
 import { buyWiseExample as example } from "@/content/demos";
 import { Stat } from "./Stat";
 
-function Headphones() {
+export function Headphones() {
   return (
     <svg className="demo-headphones" aria-hidden viewBox="0 0 340 188" fill="none" stroke="#39314f"
       strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

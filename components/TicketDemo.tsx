@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CalendarPlus, Check, RotateCcw, ScanLine, Share2, Tags } from "lucide-react";
 import { ticketExample as example } from "@/content/demos";
 
-function Concert({ admitted }: { admitted: boolean }) {
+export function Concert({ admitted }: { admitted: boolean }) {
   return (
     <div className="concert" data-admitted={admitted}>
       <svg viewBox="0 0 360 96" preserveAspectRatio="xMidYMax slice" aria-hidden>
@@ -32,7 +32,7 @@ function Concert({ admitted }: { admitted: boolean }) {
   );
 }
 
-function Paths({ labels }: { labels: boolean }) {
+export function Paths({ labels }: { labels: boolean }) {
   return (
     <svg className="ticket-paths" aria-hidden viewBox="0 0 360 68" preserveAspectRatio="none">
       {["#c95638", "#5547ac", "#237d67", "#a73772"].map((color, i) => {

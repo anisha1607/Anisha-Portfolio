@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { RouteLink as Link } from "./RouteLink";
 import { useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { site } from "@/content/site";

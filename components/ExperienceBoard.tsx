@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { RouteLink as Link } from "./RouteLink";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck, BrainCircuit, CalendarClock, ChartNoAxesCombined, ChartScatter,
@@ -27,7 +27,7 @@ function WorkFeature({ job, previous }: { job: Entry; previous?: Entry }) {
   return (
     <article aria-label={job.name} className="work-feature" style={{ backgroundColor: `rgb(var(--${job.tint}))` }}>
       <div className="feature-visual">
-        <div className="feature-images">
+        <div className="feature-images" style={{ viewTransitionName: `work-${job.slug}` }}>
           {previous && (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={asset(`/experience/${previous.slug}.webp`)} alt="" className="previous-photo" />
@@ -118,7 +118,7 @@ export function ExperienceBoard() {
           </button>
         ))}
       </div>
-      <div className="work-stage" data-backwards={backwards} {...swipe}>
+      <div className="work-stage" style={{ viewTransitionName: "section-experience" }} data-backwards={backwards} {...swipe}>
         <span className="sr-only" aria-live="polite">{job.name}, {job.role}, {job.period}</span>
         <WorkFeature key={job.slug} job={job} previous={jobs[previous]} />
       </div>

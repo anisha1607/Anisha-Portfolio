@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   return (
     <section className="wrap pt-7 sm:pt-10">
       <p className="kicker">Projects</p>
-      <h1 className="mt-3 text-4xl leading-[1.05] sm:text-6xl">
+      <h1 style={{ viewTransitionName: "section-projects" }} className="mt-3 text-4xl leading-[1.05] sm:text-6xl">
         Selected <span className="grad-text italic">projects.</span>
       </h1>
       <div className="mt-7">

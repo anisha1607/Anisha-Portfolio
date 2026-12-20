@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RouteLink as Link } from "@/components/RouteLink";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { AskBar } from "@/components/AskBar";
 import { WorkingDemo } from "@/components/WorkingDemo";
@@ -76,7 +76,7 @@ export default function Home() {
       <nav className="grid gap-3 md:grid-cols-3 lg:gap-5" aria-label="Sections">
         {sections.map(x => (
           <Tilt key={x.href} className="flex">
-            <Link href={x.href} className={`section-link ${x.tint}`}>
+            <Link href={x.href} style={{ viewTransitionName: `section-${x.href.split("/")[1]}` }} className={`section-link ${x.tint}`}>
               <Linework shape={x.shape} />
               <span className="section-title font-display">{x.title}</span>
               <span className="section-note">{x.note}</span>

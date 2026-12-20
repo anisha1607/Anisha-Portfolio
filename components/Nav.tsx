@@ -1,21 +1,22 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { nav, site } from "@/content/site";
+import { RouteLink as Link, useRouteMotion } from "./RouteLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Nav() {
   const path = usePathname() || "/";
+  useRouteMotion(path);
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [path]);
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
 
   return (
-    <header className="sticky top-0 z-40 bg-bg/80 backdrop-blur-md">
+    <header className="site-nav sticky top-0 z-40 bg-bg/80 backdrop-blur-md">
       <nav
         aria-label="Main"
         className="wrap relative flex items-center justify-between gap-2 py-3 max-sm:!px-3 sm:py-5"
@@ -61,6 +62,7 @@ export function Nav() {
                 >
                   {item.href === "/ask/" && <Search size={16} aria-hidden />}
                   {item.label}
+                  {active(item.href) && <span aria-hidden className="nav-ink hidden lg:block" />}
                 </Link>
               </li>
             ))}

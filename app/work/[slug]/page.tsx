@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Mark } from "@/components/Mark";
+import { RouteLink as Link } from "@/components/RouteLink";
+import { StoryScene } from "@/components/StoryScene";
+import { asset } from "@/content/site";
 import { Story } from "@/components/Story";
 import { Explain } from "@/components/StoryParts";
 import { bySlug, entries, tintBg, type Entry } from "@/content/work";
+import "./story.css";
 
 export const dynamicParams = false;
 
@@ -33,16 +36,23 @@ export default function EntryPage({ params }: { params: { slug: string } }) {
         <ArrowLeft className="h-4 w-4" /> {isProject ? "All projects" : "All experience"}
       </Link>
 
-      <header className={`tile relative mt-5 sm:p-8 ${tintBg[e.tint]}`}>
-        <Mark entry={e} big className="absolute right-5 top-3 sm:right-8 sm:top-8" />
-        <p className="kicker">{isProject ? "Project" : e.kind === "research" ? "Research" : "Experience"}</p>
-        <h1 className="mt-6 text-3xl leading-[1.12] tracking-tight sm:mt-3 sm:pr-40 sm:text-[44px]">{heading(e)}</h1>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <span className="chip">{e.period}</span>
-          {e.place && <span className="chip">{e.place}</span>}
-          {isProject && <span className="chip">{e.team ?? "Solo project"}</span>}
+      <header className={`story-cover mt-5 rounded-tile ${tintBg[e.tint]}`}>
+        <div className="story-intro">
+          <p className="kicker">{isProject ? "Project" : e.kind === "research" ? "Research" : "Experience"}</p>
+          <h1>{e.name}</h1>
+          {e.role && <p className="mt-2 text-lg font-semibold">{e.role}</p>}
+          <p className="mt-3 text-sm font-semibold text-mut">
+            {e.period} &middot; {isProject ? e.team ?? "Solo project" : e.place}
+          </p>
+          <Explain entry={e} />
         </div>
-        <Explain entry={e} />
+        {isProject ? <StoryScene slug={e.slug} /> : (
+          <div className="story-photo" style={{ viewTransitionName: `work-${e.slug}` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset(`/experience/${e.slug}.webp`)} alt="" />
+            <Mark entry={e} className="absolute bottom-4 left-4" />
+          </div>
+        )}
       </header>
 
       <Story entry={e} next={{ href: `/work/${next.slug}/`, label: heading(next) }} />

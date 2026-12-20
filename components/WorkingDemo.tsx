@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { RouteLink as Link } from "./RouteLink";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { demos } from "@/content/demos";
@@ -29,7 +29,7 @@ export function WorkingDemo() {
         onKeyDown={event => {
           if (event.key === "Escape" && dialog.current?.querySelector("[role=note]")) event.preventDefault();
         }}>
-        <div className="demo-body">
+        <div className="demo-body" style={{ viewTransitionName: `work-${active.slug}` }}>
           <div className="flex items-center justify-between">
             <span className="kicker">Interactive examples</span>
             <button type="button" className="grid h-10 w-10 place-items-center rounded-full bg-lav" aria-label="Close demo"

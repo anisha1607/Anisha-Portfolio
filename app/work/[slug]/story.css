@@ -1,0 +1,113 @@
+.story-cover {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(20px, 4vw, 66px);
+  padding: clamp(22px, 3.2vw, 42px);
+}
+.story-intro h1 {
+  margin-top: 14px;
+  letter-spacing: -.035em;
+  line-height: 1.07;
+  font-size: clamp(36px, 4.2vw, 62px);
+}
+.story-intro, .story-scene { min-width: 0; }
+.story-photo {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 290px;
+  align-self: stretch;
+}
+.story-photo > img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.story-art {
+  display: grid;
+  align-items: center;
+  min-height: 196px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgb(var(--card) / .8), rgb(var(--card) / .35));
+}
+.story-art > svg { width: 100%; max-height: 225px; }
+.story-art .ticket-screen, .story-art .demo-street { margin: 0; }
+.story-art .concert svg { height: 90px; }
+.story-art .ticket-actions span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 0;
+  font-weight: 700;
+  font-size: 11px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+.story-art .ticket-actions span.bg-peach { background-color: #ffcdab; }
+.scene-picker { display: flex; gap: 6px; }
+.scene-picker button {
+  border-radius: 11px;
+  padding: 11px 4px;
+  background: rgb(var(--card) / .7);
+  font-size: 13px;
+  font-weight: 700;
+  flex: 1;
+}
+.scene-picker [aria-pressed=true] { color: rgb(var(--bg)); background: rgb(var(--ink)); }
+.scene-picker button:hover { box-shadow: inset 0 0 0 2px rgb(var(--acc)); }
+.story-scene > p { min-height: 4.875em; }
+.study-sheet { transform-origin: 190px 90px; }
+.review-flow { position: relative; padding: 18px; }
+.review-flow .demo-headphones { height: 174px; }
+.review-flow span {
+  position: absolute;
+  background: rgb(var(--card));
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 14px 14px 2px;
+  box-shadow: 0 6px 18px #27145616;
+}
+.review-flow span:last-child { right: 5%; bottom: 12%; border-radius: 14px 14px 14px 2px; }
+.review-flow[data-comfort=true] span { background: rgb(var(--peach)); }
+.kernel-study { display: flex; gap: 6%; justify-content: center; }
+.story-tabs {
+  display: flex;
+  gap: clamp(20px, 3vw, 52px);
+  overflow-x: auto;
+  border-bottom: 1px solid rgb(var(--line));
+  margin: 24px 0;
+}
+.story-tabs button { color: rgb(var(--mut)); border-bottom: 3px solid transparent; outline-offset: -3px; }
+.story-tabs button:is([aria-selected=true],:hover) { color: rgb(var(--acc)); border-color: currentColor; }
+.story-chapter:not(:has(.story-numbers)) { padding: clamp(16px, 3vw, 36px); border-radius: 24px; }
+.metric-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,220px),1fr)); gap: 14px; }
+.metric-list > div { container-type: inline-size; padding: 12px 18px; border-left: 3px solid rgb(var(--acc) / .35); }
+.metric-list button > span:first-child { font-size: clamp(28px, 15cqw, 46px); overflow-wrap: anywhere; }
+.metric-list [role=note] { top: auto; bottom: 100%; min-width: min(265px, 69vw); }
+.metric-list > div:last-child:not(:first-child) [role=note] { left: auto; right: 0; }
+.story-numbers:has(> p) { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  .study-sheet { transition: transform .48s ease; }
+  .scene-accent, .kernel-study { animation: rise .45s ease-out; }
+  .review-flow span { animation: collect-review .54s ease-out; }
+  .review-flow span:last-child { animation-name: collect-fit; }
+  @keyframes collect-review { from { opacity: 0; transform: translate(-8px,-7px); } 60% { transform: translate(12px,6px); } }
+  @keyframes collect-fit { from { opacity: 0; transform: translate(8px,7px); } 60% { transform: translate(-12px,-6px); } }
+  .scene-route { stroke-dasharray: 1; animation: safety-route .6s ease-out; }
+  @keyframes safety-route { from { stroke-dashoffset: 1; } }
+}
+@media (max-width: 850px) {
+  .story-cover, .story-numbers:has(> p) { grid-template-columns: minmax(0,1fr); }
+  .story-photo { min-height: 185px; }
+  .story-scene { width: 100%; max-width: 510px; margin: auto; }
+  .metric-list [role=note] { min-width: 0; }
+}
+@media (max-width: 480px) {
+  .story-cover { padding: 16px; }
+  .scene-picker button { font-size: 11px; }
+  .story-art { min-height: 0; }
+  .review-flow { padding: 8px; }
+  .review-flow span { font-size: 11px; }
+  .story-art .ticket-actions span { flex-direction: column; font-size: 10px; }
+  .kernel-study { padding: 30px 0; }
+}

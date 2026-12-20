@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { RouteLink as Link } from "@/components/RouteLink";
+import { NightSky } from "@/components/NightSky";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { education } from "@/content/site";
 
@@ -10,8 +11,9 @@ export const metadata: Metadata = {
 
 function Campus({ city }: { city: boolean }) {
   return (
-    <svg aria-hidden viewBox="0 0 480 144" className="w-full text-ink/75" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-      <circle cx={city ? 343 : 130} cy="65" r="47" className={city ? "fill-butter" : "fill-rose"} stroke="none" />
+    <svg aria-hidden viewBox="0 0 480 144" className="campus w-full text-ink/75" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <circle cx={city ? 343 : 130} cy="65" r="47" className={`day-sky ${city ? "fill-butter" : "fill-rose"}`} stroke="none" />
+      <NightSky x={city ? 349 : 109} y={36} radius={24} />
       {city ? (
         <>
           <path d="M0 127V91H24V55H43V88H75V47H93V30H98V9H102V30H108V47H118V96H147V67H168V127M312 127V68H334V94H370V48H390V69H398V35H419V91H429V60H456V103H480" opacity=".4" />
@@ -20,6 +22,10 @@ function Campus({ city }: { city: boolean }) {
           <path className="fill-card" d="M158 92L240 64L322 92V99H158Z" />
           {Array.from({ length: 10 }, (_, i) => <rect key={i} x={166 + i * 15.5} y="99" width="8" height="34" className="fill-card" />)}
           <path d="M154 138V133H326V138M141 100V121M338 100V121" />
+          <g className="night-sky" stroke="#ffdc93" strokeDasharray="4 5" strokeWidth="4">
+            <path d="M31 67v12m6-17v19m47-22v19m6-11v24m18-17v14m268-28v25m50-13v13m15-13v23m7-29v24" />
+            <path d="M143 99v23m195-22v22M178 104h129" opacity=".8" />
+          </g>
         </>
       ) : (
         <>
@@ -30,7 +36,8 @@ function Campus({ city }: { city: boolean }) {
           {Array.from({ length: 8 }, (_, i) => (
             <path key={i} d="M0 84V131M7 84V131M-2 97H9M-2 113H9" transform={`translate(${113 + i * 19 + (i > 3 ? 115 : 0)} 0)`} />
           ))}
-          {[205, 232, 259].map((x) => <path key={x} transform={`translate(${x} 0)`} d="M0 138V83Q9 60 18 83V138" className="fill-card" />)}
+          {[205, 232, 259].map((x) => <path key={x} transform={`translate(${x} 0)`} d="M0 138V83Q9 60 18 83V138" className="lit-window fill-card" />)}
+          <path className="night-sky" d="M116 89h62m136 0h62M116 105h62m136 0h62M116 121h62m136 0h62" stroke="#ffc783" strokeWidth="6" strokeDasharray="7 12" />
           {[62, 418].map((x) => (
             <path key={x} transform={`translate(${x} 0)`} d="M0 138Q8 90 0 60Q-27 54 -34 78Q-32 48 0 60Q-34 25 -37 54Q-34 24 0 60Q12 18 32 43Q11 35 0 60Q22 44 34 73Q15 56 0 60" />
           ))}
@@ -50,7 +57,7 @@ export default function EducationPage() {
       </h1>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {education.map((e, i) => (
-          <article key={e.school} className={`flex flex-col overflow-hidden rounded-tile ${i ? "bg-peach" : "bg-sky"}`}>
+          <article key={e.school} className={`campus-card flex flex-col overflow-hidden rounded-tile ${i ? "bg-peach" : "bg-sky"}`}>
             <div className="flex items-center justify-between gap-2 px-6 py-5 text-sm font-semibold">
               <span className="inline-flex items-center gap-1"><MapPin size={15} /> {e.place}</span>
               <span className="chip">GPA {e.gpa}</span>

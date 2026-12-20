@@ -14,7 +14,11 @@ export function CityJourney() {
   const [selected, setSelected] = useState(0);
   return (
     <section aria-label="My journey" className="mt-6">
-      <div className="relative grid grid-cols-4 before:absolute before:inset-x-[12.5%] before:top-[61px] before:border-t before:border-dashed before:border-acc/50">
+      <div className="relative grid grid-cols-4">
+        <svg aria-hidden className="absolute inset-x-[12.5%] top-[50px] h-6 w-3/4" viewBox="0 0 300 24" fill="none" preserveAspectRatio="none" stroke="currentColor">
+          <path d="M0 12Q50-6 100 12T200 12T300 12" className="text-acc/45" strokeDasharray="3 3" />
+          <path d="M0 12Q50-6 100 12T200 12T300 12" className="text-acc motion-safe:transition-all motion-safe:duration-500" pathLength="3" strokeWidth="2" strokeDasharray="3" style={{ strokeDashoffset: 3 - selected }} />
+        </svg>
         {about.journey.map(({ city }, i) => (
           <button key={city} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}
             className="group relative flex flex-col items-center gap-2 rounded-xl text-[11px] font-semibold text-mut hover:text-acc aria-pressed:text-acc sm:text-[13px]">
@@ -32,8 +36,8 @@ export function CityJourney() {
           <span className="h-3 w-3 rounded-full bg-acc ring-4 ring-lav" />
         </span>
       </div>
-      <p className="mt-4 min-h-24 rounded-2xl bg-card/70 px-4 py-3 text-sm leading-relaxed" aria-live="polite">
-        <span key={selected} className="rise block">{about.journey[selected].note}</span>
+      <p className="mt-5 min-h-28 rounded-2xl bg-card/70 px-5 py-4 text-sm leading-relaxed" aria-live="polite">
+        <span key={selected} className="rise block"><strong className="kicker mb-1 block">{about.journey[selected].chapter}</strong>{about.journey[selected].note}</span>
       </p>
     </section>
   );

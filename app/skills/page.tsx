@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Trophy } from "lucide-react";
 import { SkillExplorer } from "@/components/SkillExplorer";
+import { AwardArt } from "@/components/AwardArt";
 import { achievements } from "@/content/site";
+import "./skills.css";
 
 export const metadata: Metadata = {
   title: "Skills & Awards",
@@ -18,28 +20,27 @@ export default function SkillsPage() {
       </div>
       <SkillExplorer />
       <section className="scroll-mt-24 pt-12" id="awards" aria-labelledby="awards-title">
-        <h2 id="awards-title" className="text-4xl sm:text-[46px]">Achievements</h2>
-        <div className="mt-7 grid gap-4 md:grid-cols-3">
+        <h2 id="awards-title" className="text-4xl sm:text-[46px]">Awards &amp; <em className="grad-text">recognition.</em></h2>
+        <div className="awards">
           {achievements.map((a, i) => (
             <article
               key={a.title}
-              className={`tile ${a.detail ? "bg-lav md:col-span-3" : ["", "bg-butter", "bg-peach", "bg-mint"][i]}`}
+              className={a.detail ? "award-feature" : "award-item"}
             >
-              <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 text-xs font-bold text-acc">
-                <Trophy size={16} aria-hidden /> {a.badge}
-              </span>
-              <h3 className={`mt-4 leading-tight ${a.detail ? "text-4xl" : "text-2xl"}`}>{a.title}</h3>
-              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mut">{a.note}</p>
-              {a.detail && (
-                <ol className="mt-5 grid gap-3 md:grid-cols-3">
-                  {a.detail.map((d, n) => (
-                    <li key={d} className="rounded-2xl bg-card p-4 text-[15px] leading-relaxed shadow-soft">
-                      <span className="mb-1 block font-mono text-xs text-acc">{String(n + 1).padStart(2, "0")}</span>
-                      {d}
-                    </li>
-                  ))}
-                </ol>
-              )}
+              <AwardArt index={i} />
+              <div>
+                <span className="kicker">{a.badge}</span>
+                <h3 className={`mt-1 leading-tight ${a.detail ? "text-4xl" : "text-2xl"}`}>{a.title}</h3>
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-mut">{a.note}</p>
+                {a.detail && (
+                  <details className="mt-4">
+                    <summary className="cursor-pointer text-sm font-bold text-acc">Inside the case</summary>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                      {a.detail.map(d => <li key={d}>{d}</li>)}
+                    </ul>
+                  </details>
+                )}
+              </div>
             </article>
           ))}
         </div>

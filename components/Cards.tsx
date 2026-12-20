@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RouteLink as Link } from "./RouteLink";
 import { ArrowUpRight } from "lucide-react";
 import { tintBg, type Entry } from "@/content/work";
 import { ProjectPreview } from "./ProjectPreview";
@@ -24,7 +24,7 @@ export function ProjectCard({ entry }: { entry: Entry }) {
           </div>
         )}
       </div>
-      <div className={`mx-2.5 grid grow rounded-[20px] ${tintBg[entry.tint]} ${featured ? "md:col-start-2 md:row-span-2 md:my-2.5" : ""}`}>
+      <div style={{ viewTransitionName: `work-${entry.slug}` }} className={`mx-2.5 grid grow rounded-[20px] ${tintBg[entry.tint]} ${featured ? "md:col-start-2 md:row-span-2 md:my-2.5" : ""}`}>
         <ProjectPreview entry={entry} />
       </div>
       <div className="flex items-center justify-between gap-3 px-5 py-4 lg:px-7">

@@ -14,7 +14,7 @@ const controls: Record<string, string[]> = {
   pace: ["Everyday conflict", "Out of scope", "Crisis"],
 };
 
-function Chip({ full }: { full: boolean }) {
+export function Chip({ full }: { full: boolean }) {
   return (
     <svg aria-hidden viewBox="0 0 132 108" className="w-[34%] max-w-[155px] shrink-0 text-acc">
       {Array.from({ length: 6 }, (_, i) => (

@@ -26,9 +26,10 @@ export const about = {
     "When I left Mumbai to study computer science in Vellore, a lot of the fun was in getting an idea to work at all. It still is, if I’m honest.",
     "Working in Bangalore changed what I was proud of. At Shell, I built a tool to catch errors in safety reports. The part I liked best was thinking about the time it gave back to the people who’d been checking those reports one by one.",
     "By the time I came to Columbia for my master’s in data science, I had a question I wanted to get better at answering: when someone else has to rely on something I’ve built, how do I know it’s good enough?",
-    "I think about that a lot in my research here. Our team used AI to look for vitamin exposures in emergency room notes. What looks like a few lines of text on my screen is, for someone else, a day that went very differently than they expected.",
-    "I still love getting a model to work. I just spend a lot more time now thinking about the person on the other side of it.",
+    "I think about that a lot in my research here. Our team used AI to look for vitamin exposures in emergency room notes.",
   ],
+  quote: "What looks like a few lines of text on my screen is, for someone else, a day that went very differently than they expected.",
+  closing: "I still love getting a model to work. I just spend a lot more time now thinking about the person on the other side of it.",
   journey: [
     { city: "Mumbai", chapter: "Home", note: "The short answer to “Where are you from?” The longer one takes a few more stops." },
     { city: "Vellore", chapter: "Undergrad", note: "At VIT, I studied computer science and engineering with a focus on data science." },
