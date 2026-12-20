@@ -17,18 +17,23 @@ export function CityJourney() {
       <div className="relative grid grid-cols-4 before:absolute before:inset-x-[12.5%] before:top-[61px] before:border-t before:border-dashed before:border-acc/50">
         {about.journey.map(({ city }, i) => (
           <button key={city} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}
-            className="relative flex flex-col items-center gap-2 rounded-xl text-[11px] font-semibold text-mut hover:text-acc aria-pressed:text-acc sm:text-[13px]">
-            <svg aria-hidden viewBox="0 0 56 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" className="h-12 w-14">
+            className="group relative flex flex-col items-center gap-2 rounded-xl text-[11px] font-semibold text-mut hover:text-acc aria-pressed:text-acc sm:text-[13px]">
+            <svg aria-hidden viewBox="0 0 56 48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"
+              className="h-12 w-14 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-aria-pressed:-translate-y-1 motion-safe:group-aria-pressed:scale-110">
               <circle cx="28" cy="24" r="21" stroke="none" className={["fill-peach", "fill-mint", "fill-lav", "fill-sky"][i]} />
               <path d={`M2 39H54 ${landmarks[city]}`} />
             </svg>
-            <span className={`h-3 w-3 rounded-full border-2 border-acc ${selected === i ? "bg-acc ring-4 ring-lav" : "bg-card"}`} />
+            <span className="h-3 w-3 rounded-full border-2 border-acc bg-card" />
             {city}
           </button>
         ))}
+        <span aria-hidden className="pointer-events-none absolute top-14 grid w-1/4 justify-items-center motion-safe:transition-transform motion-safe:duration-500"
+          style={{ transform: `translateX(${selected * 100}%)` }}>
+          <span className="h-3 w-3 rounded-full bg-acc ring-4 ring-lav" />
+        </span>
       </div>
       <p className="mt-4 min-h-24 rounded-2xl bg-card/70 px-4 py-3 text-sm leading-relaxed" aria-live="polite">
-        {about.journey[selected].note}
+        <span key={selected} className="rise block">{about.journey[selected].note}</span>
       </p>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, BookOpenCheck, BrainCircuit, CalendarClock, ChartNoAxesCombined, ChartScatter,
   ClipboardCheck, DatabaseZap, FileSearch2, History, ImagePlus,
@@ -12,6 +12,7 @@ import { asset } from "@/content/site";
 import { jobs, type Entry } from "@/content/work";
 import { Mark } from "./Mark";
 import { Stat } from "./Stat";
+import { useSwipe } from "./useSwipe";
 
 const workIcons: Record<string, LucideIcon[]> = {
   amazon: [ClipboardCheck, Settings2, BrainCircuit],
@@ -22,12 +23,18 @@ const workIcons: Record<string, LucideIcon[]> = {
   "cuimc-research": [FileSearch2, Pill, BookOpenCheck],
 };
 
-function WorkFeature({ job }: { job: Entry }) {
+function WorkFeature({ job, previous }: { job: Entry; previous?: Entry }) {
   return (
     <article aria-label={job.name} className="work-feature" style={{ backgroundColor: `rgb(var(--${job.tint}))` }}>
       <div className="feature-visual">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(`/experience/${job.slug}.webp`)} alt="" className="feature-photo" />
+        <div className="feature-images">
+          {previous && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img src={asset(`/experience/${previous.slug}.webp`)} alt="" className="previous-photo" />
+          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={asset(`/experience/${job.slug}.webp`)} alt="" className="feature-photo" />
+        </div>
         <div className="feature-result">
           <Stat metric={job.metrics[0]} overlay />
         </div>
@@ -60,12 +67,16 @@ function WorkFeature({ job }: { job: Entry }) {
 }
 
 export function ExperienceBoard() {
-  const [index, setIndex] = useState(0);
-  const touch = useRef<{ x: number; y: number } | null>(null);
+  const [{ index, previous, backwards }, setSlide] = useState({ index: 0, previous: -1, backwards: false });
+  const swipe = useSwipe(delta => select(index + delta));
   const job = jobs[index];
 
   useEffect(() => {
-    const restore = () => setIndex(Math.max(0, jobs.findIndex(j => `#${j.slug}` === location.hash)));
+    const restore = () => setSlide({
+      index: Math.max(0, jobs.findIndex(j => `#${j.slug}` === location.hash)),
+      previous: -1,
+      backwards: false,
+    });
     restore();
     window.addEventListener("hashchange", restore);
     return () => window.removeEventListener("hashchange", restore);
@@ -73,7 +84,8 @@ export function ExperienceBoard() {
 
   function select(next: number) {
     const i = (next + jobs.length) % jobs.length;
-    setIndex(i);
+    if (i === index) return;
+    setSlide({ index: i, previous: index, backwards: next < index });
     window.history.replaceState(null, "", `#${jobs[i].slug}`);
   }
 
@@ -106,19 +118,9 @@ export function ExperienceBoard() {
           </button>
         ))}
       </div>
-      <div className="work-stage"
-        onTouchStart={({ touches }) => {
-          touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null;
-        }}
-        onTouchEnd={({ changedTouches }) => {
-          if (!touch.current) return;
-          const dx = changedTouches[0].clientX - touch.current.x;
-          const dy = changedTouches[0].clientY - touch.current.y;
-          touch.current = null;
-          if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) select(index + (dx < 0 ? 1 : -1));
-        }}>
+      <div className="work-stage" data-backwards={backwards} {...swipe}>
         <span className="sr-only" aria-live="polite">{job.name}, {job.role}, {job.period}</span>
-        <WorkFeature key={job.slug} job={job} />
+        <WorkFeature key={job.slug} job={job} previous={jobs[previous]} />
       </div>
     </div>
   );

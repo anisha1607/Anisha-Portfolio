@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { bySlug } from "@/content/work";
 import { Stat } from "./Stat";
 import { WorkIllustration } from "./WorkIllustration";
+import { useSwipe } from "./useSwipe";
 
 const research = bySlug("cuimc-research")!;
 const amazon = bySlug("amazon")!;
@@ -34,12 +35,16 @@ export function WorkPortrait() {
   const [index, setIndex] = useState(0);
   const view = views[index];
   const step = (delta: number) => setIndex(i => (i + delta + views.length) % views.length);
+  const swipe = useSwipe(step);
   return (
     <section className="portrait rise" data-tint={view.tint} aria-label="Work highlights" onKeyDown={event => {
-      if (event.key === "ArrowLeft") step(-1);
-      if (event.key === "ArrowRight") step(1);
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      }
     }}>
-      <button type="button" className="portrait-stage" onClick={() => step(1)} aria-label="Anisha's portrait: show next work highlight">
+      <button type="button" className="portrait-stage" onClick={() => step(1)} {...swipe} aria-label="Anisha's portrait: show next work highlight">
         <span className="portrait-frame">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={site.portrait} alt="Portrait of Anisha Gupta" width={460} height={460} />

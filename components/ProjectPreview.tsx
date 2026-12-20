@@ -1,17 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, CircleUser, FileSearch, Headphones, MapPin, MousePointer2, ShoppingBag } from "lucide-react";
+import { ArrowRight, Check, CircleUser } from "lucide-react";
+import { demos } from "@/content/demos";
 import type { Entry, Metric } from "@/content/work";
+import { ProjectDemo } from "./ProjectDemo";
 import { Stat } from "./Stat";
 
 const controls: Record<string, string[]> = {
   "vllm-int8": ["GPU kernel", "Whole model"],
   "steel-slag": ["Original", "Tuned", "Unseen questions"],
-  scriptsim: ["Parallel browsers", "Issue report"],
   "churn-doctor": ["Predict", "Explain", "Respond"],
-  "urbanspot-ai": ["City data", "Transit", "Review"],
-  buywise: ["Preference", "Deal breaker"],
   pace: ["Everyday conflict", "Out of scope", "Crisis"],
 };
 
@@ -25,7 +24,7 @@ function Chip({ full }: { full: boolean }) {
       <rect x="26" y="14" width="80" height="80" rx="11" className="fill-card stroke-acc" strokeWidth="2" />
       {Array.from({ length: 16 }, (_, i) => (
         <rect key={i} x={36 + (i % 4) * 16} y={24 + Math.floor(i / 4) * 16} width="12" height="12" rx="2"
-          className={`transition-colors ${full || i === 5 ? "fill-acc" : "fill-lav"}`} style={{ transitionDelay: `${i * 18}ms` }} />
+          className={`transition-colors motion-reduce:!delay-0 ${full || i === 5 ? "fill-acc" : "fill-lav"}`} style={{ transitionDelay: `${i * 18}ms` }} />
       ))}
     </svg>
   );
@@ -52,7 +51,8 @@ function Preview({ entry, step }: { entry: Entry; step: number }) {
         <div className="flex items-center gap-5 lg:gap-8">
           <div aria-hidden className="grid w-[36%] max-w-[142px] shrink-0 grid-cols-10 gap-[3px]">
             {Array.from({ length: 100 }, (_, i) => (
-              <span key={i} className={`aspect-square rounded-[2px] transition-colors ${i < parseInt(value) ? "bg-mint-ink" : "bg-card/85"}`} />
+              <span key={i} style={{ transitionDelay: `${i * 4}ms` }}
+                className={`aspect-square rounded-[2px] transition-colors motion-reduce:!delay-0 ${i < parseInt(value) ? "bg-mint-ink" : "bg-card/85"}`} />
             ))}
           </div>
           <Reading metric={{ value, source: step === 2 ? m[2].source : m[1].source,
@@ -60,25 +60,6 @@ function Preview({ entry, step }: { entry: Entry; step: number }) {
         </div>
       );
     }
-    case "scriptsim":
-      return step ? (
-        <div className="rise mx-auto max-w-sm rounded-xl bg-card p-4 text-sm">
-          <strong className="flex items-center gap-2"><FileSearch size={18} /> What goes into a ticket</strong>
-          <p className="mt-2 leading-relaxed text-mut">Steps to reproduce, a screenshot, affected personas and severity. Duplicate issues get merged.</p>
-        </div>
-      ) : (
-        <div className="rise grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4">
-          {["Child", "Older user", "Cautious user", "Power user"].map((label, i) => (
-            <div key={label} className="rounded-lg bg-card p-2 text-center text-xs font-semibold shadow-soft">
-              <div aria-hidden className="relative mb-2 flex h-8 flex-col justify-center gap-1 border-t-4 border-line lg:h-14">
-                <span className="h-2 w-3/4 rounded bg-lav" /><span className="h-2 w-1/2 rounded bg-mint" />
-                <MousePointer2 className="absolute fill-ink" size={16} style={{ left: `${[15, 48, 23, 60][i]}%`, top: `${[40, 10, 60, 30][i]}%` }} />
-              </div>
-              {label}
-            </div>
-          ))}
-        </div>
-      );
     case "churn-doctor":
       return (
         <div className="flex items-center gap-3">
@@ -92,35 +73,6 @@ function Preview({ entry, step }: { entry: Entry; step: number }) {
               "Drafts a retention plan for the team to review.",
             ][step]}</p>
           </div>
-        </div>
-      );
-    case "urbanspot-ai":
-      return (
-        <div className="flex items-center gap-4">
-          <div aria-hidden className="relative w-[37%] shrink-0 overflow-hidden rounded-xl bg-card">
-            <svg viewBox="0 0 145 116" className="w-full">
-              <g transform="rotate(-25 72 58)" className="fill-sky">
-                {Array.from({ length: 42 }, (_, i) => <rect key={i} x={(i % 6) * 35 - 28} y={Math.floor(i / 6) * 24 - 24} width="29" height="19" rx="2" />)}
-              </g>
-              {step > 0 && <path d="M32 -5L68 71Q72 77 80 74L149 42" fill="none" strokeWidth="4" className="stroke-acc" />}
-            </svg>
-            <MapPin size={22} className="absolute left-[41%] top-[36%] fill-peach" />
-          </div>
-          <p key={step} className="rise text-sm leading-relaxed"><b className="block">{["Market", "Access", "Critic agent"][step]}</b>
-            {["Compare competition and demographics using city and Census data.", "Bring in MTA data to understand the local transit picture.", "Send the location recommendation back if the evidence disagrees."][step]}
-          </p>
-        </div>
-      );
-    case "buywise":
-      return (
-        <div className="flex items-center gap-4">
-          <div className="grid aspect-square w-[28%] shrink-0 place-items-center rounded-full bg-card text-acc">
-            <Headphones size={46} strokeWidth={1.5} />
-          </div>
-          <p key={step} className="rise text-sm leading-relaxed">
-            <b className="mb-1 flex items-center gap-1.5"><ShoppingBag size={15} /> Example: comfort</b>
-            {step ? "A failed deal breaker carries a fixed penalty, even if the sound gets great reviews." : "Comfort gets a weight. Better sound can still offset complaints about the fit."}
-          </p>
         </div>
       );
     case "pace":
@@ -137,6 +89,13 @@ function Preview({ entry, step }: { entry: Entry; step: number }) {
 
 export function ProjectPreview({ entry }: { entry: Entry }) {
   const [step, setStep] = useState(0);
+  const demo = demos.find(d => d.slug === entry.slug);
+  if (demo) return (
+    <section aria-label={`${entry.name} example`} className="p-4 lg:px-6">
+      <h3 className="mb-3 text-xl">{demo.title}</h3>
+      <ProjectDemo slug={demo.slug} />
+    </section>
+  );
   const labels = controls[entry.slug];
   if (!labels) return <p className="p-5">{entry.what}</p>;
   return (

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { AskBar } from "@/components/AskBar";
+import { WorkingDemo } from "@/components/WorkingDemo";
 import { WorkPortrait } from "@/components/WorkPortrait";
 import { Linework } from "@/components/Linework";
 import { Tilt } from "@/components/Tilt";
@@ -44,7 +45,7 @@ export default function Home() {
             <span className="inline-flex items-center gap-1.5 text-mut"><MapPin size={15} />{site.location}</span>
           </div>
           <h1>Hi, I&apos;m <span className="grad-text italic">Anisha.</span></h1>
-          <p className="hero-role font-semibold">{site.tagline}</p>
+          <WorkingDemo />
           <p className="hero-blurb">{site.intro}</p>
           <nav aria-label="Roles I'm looking for" className="hero-targets">
             <span className="font-semibold">Looking for</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { demos } from "@/content/demos";
 import { roles, type Role } from "@/content/site";
 import { projects } from "@/content/work";
 import { ProjectCard } from "./Cards";
@@ -20,7 +21,10 @@ export function ProjectGrid() {
     window.history.replaceState(null, "", url);
     setRole(next);
   }
-  const shown = role ? projects.filter((p) => p.lens.includes(role)) : projects;
+  // Pair the full demos separately from the shorter metric previews.
+  const interactive = (slug: string) => demos.some(demo => demo.slug === slug);
+  const shown = projects.filter(p => !role || p.lens.includes(role))
+    .sort((a, b) => Number(interactive(b.slug)) - Number(interactive(a.slug)));
 
   return (
     <>
@@ -45,7 +49,8 @@ export function ProjectGrid() {
       </p>
       <div className="mt-5 grid gap-6 md:grid-cols-2">
         {shown.map((p, i) => (
-          <Reveal key={`${role}-${p.slug}`} delay={(i % 2) * 90} className="flex min-w-0">
+          <Reveal key={`${role}-${p.slug}`} delay={(i % 2) * 90}
+            className={`flex min-w-0 ${p.slug === "scriptsim" ? "md:col-span-2" : ""}`}>
             <ProjectCard entry={p} />
           </Reveal>
         ))}

@@ -6,7 +6,7 @@ export const site = {
   name: "Anisha Gupta",
   role: "Data Scientist",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://anisha1607.github.io",
-  tagline: "I like my what-ifs with a working demo.",
+  tagline: { lead: "I like my what-ifs with a", action: "working demo." },
   description:
     "Anisha Gupta is a data scientist who builds and evaluates LLM systems. Previously Amazon and Shell. MS in Data Science at Columbia.",
   intro: "When an idea gets stuck in my head, I build the smallest version someone can try. Then I hand it over and see what they do that I never thought to test.",
