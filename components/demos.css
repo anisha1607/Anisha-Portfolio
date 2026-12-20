@@ -32,6 +32,12 @@
   height: clamp(95px, 20dvh, 165px);
   margin-bottom: 6px;
 }
+/* Let the illustrations absorb differences in height between paired project cards. */
+.project-example, .project-example > div, .project-example figure {
+  display: flex;
+  flex-direction: column;
+}
+.project-example > div, .project-example figure, .project-example figure svg { flex-grow: 1; }
 .demo-review blockquote span { text-decoration: underline 3px transparent; text-underline-offset: 4px; }
 .buywise-demo[data-comfort=false] blockquote span:first-child { text-decoration-color: #61b99e; }
 .buywise-demo[data-comfort=true] blockquote span:last-child { text-decoration-color: #f69c76; }

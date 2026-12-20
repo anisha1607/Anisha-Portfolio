@@ -91,7 +91,7 @@ export function ProjectPreview({ entry }: { entry: Entry }) {
   const [step, setStep] = useState(0);
   const demo = demos.find(d => d.slug === entry.slug);
   if (demo) return (
-    <section aria-label={`${entry.name} example`} className="p-4 lg:px-6">
+    <section aria-label={`${entry.name} example`} className="project-example p-4 lg:px-6">
       <h3 className="mb-3 text-xl">{demo.title}</h3>
       <ProjectDemo slug={demo.slug} />
     </section>
